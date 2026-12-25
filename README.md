@@ -104,4 +104,4 @@ npm --prefix platform run preview
 
 The platform test command builds the production site and checks the published posts, links, local images, feeds, search index and Markdown rendering. Run `npm --prefix editor test` separately to check the editor using temporary posts. Use `npm --prefix platform run build` for the build alone. Preview serves the output at [localhost:3000](http://localhost:3000) by default.
 
-The GitHub Pages workflow builds and tests on pushes to `main` and publishes only `platform/build/`. Local development uses a separate `platform/.dev/` directory.
+The [GitHub Pages workflow](.github/workflows/deployment.yml) builds and tests the site on each push to `main`. It deploys only `platform/build/` to [informati.cc](https://informati.cc/). To redeploy manually, open **Actions → Deploy platform to GitHub Pages → Run workflow** and select `main`. Other branches can run the build checks manually without deploying. Local development uses a separate `platform/.dev/` directory.

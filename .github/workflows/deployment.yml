@@ -1,55 +1,60 @@
-name: Deploy to GitHub Pages
+name: Deploy platform to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: Build and test blog
+    name: Build and test the platform
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     defaults:
       run:
         working-directory: platform
-
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Install Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: platform/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
 
+      # The platform test script builds the site before checking its output.
       - name: Build and verify static pages
         run: npm test
 
-      - name: Upload Build Artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload the verified site
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: platform/build
+          path: platform/build/
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main'
     needs: build
-
-    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    runs-on: ubuntu-latest
     permissions:
-      pages: write # to deploy to Pages
-      id-token: write # to verify the deployment originates from an appropriate source
-
-    # Deploy to the github-pages environment
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v5
