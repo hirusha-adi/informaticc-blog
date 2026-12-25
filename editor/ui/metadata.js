@@ -36,17 +36,22 @@ export function changeFields(parsed, before, next) {
     const yaml = stringify(value, { collectionStyle: 'flow', lineWidth: 0 }).trimEnd()
     const node = doc.get(name, true)
     if (node?.range) {
-      const [from, to] = node.range
-      // A block list includes the trailing newline in its range.
-      const trailing = header[4 + to - 1] === '\n' ? '\n' : ''
-      changes.push({ from: from + 4, to: to + 4, text: yaml + trailing })
+      const [from, to] = node.range.map(offset => offset + 4)
+      let text = yaml
+      // Unlike block lists, flow lists on the next line must be indented.
+      if (header[from - 1] === '\n') text = '  ' + text
+      if (header[to - 1] === '\n') text += '\n'
+      // Empty values can touch their colon or the following comment.
+      if (from === to && header[from - 1] === ':') text = ' ' + text
+      if (from === to && header[to] === '#') text += ' '
+      changes.push({ from, to, text })
     } else additions.push(name + ': ' + yaml)
   }
   let result = header
   for (const { from, to, text } of changes.sort((a, b) => b.from - a.from)) {
     result = result.slice(0, from) + text + result.slice(to)
   }
-  if (additions.length) result = result.replace(/---[ \t]*\n$/, additions.join('\n') + '\n---\n')
+  if (additions.length) result = result.replace(/---[ \t]*\n$/, end => additions.join('\n') + '\n' + end)
   readFields(result)
   return result
 }
