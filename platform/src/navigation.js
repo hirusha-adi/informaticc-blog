@@ -111,17 +111,13 @@ function follow() {
     </div>`
 }
 
-export function context({ featured, posts }, url) {
+export function context({ featured }, url) {
   const recommended = featured.filter(post => post.url !== url).slice(0, 3)
-  const resources = posts.filter(post => post.tags.includes('study') || post.tags.includes('study-resources'))
   return `<aside class="context" aria-label="More from informati.cc">
     ${url.startsWith(authorUrl) ? '' : authorLink() + follow()}
     ${recommended.length ? `<section class="picks">
       <h2><a href="/blog/featured">Recommended ${icon('arrow-up-right')}</a></h2>
       ${recommended.map(post => `<a href="${post.url}">${cover(post)}<span>${escape(post.title)}</span></a>`).join('')}
-    </section>` : ''}
-    ${resources.length ? `<section class="resources"><h2>Study resources</h2>
-      ${resources.map(post => `<a href="${post.url}">${icon('book-open')}<span>${escape(post.title)}</span></a>`).join('')}
     </section>` : ''}
     <small class="copyright">© ${new Date().getFullYear()} informati.cc</small>
   </aside>`

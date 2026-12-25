@@ -236,7 +236,6 @@ main {
 .context section > a { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: .8125rem; font-weight: 500; line-height: 1.32; }
 .context section > a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .context .cover { width: 53px; height: 41px; border-radius: 6px; }
-.resources svg { color: var(--muted-foreground); }
 .copyright { padding: 16px 20px; }
 @media (max-width: 1344px) {
   .sidebar { --inset: 20px; }

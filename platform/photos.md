@@ -22,7 +22,6 @@ Each photographer’s name links to the original photo. The blog serves local
 | [`custom-systemd-services.jpg`](public/img/covers/custom-systemd-services.jpg) | [Lukas](https://unsplash.com/photos/a-computer-screen-with-a-lot-of-data-on-it-MU8w72PzRow) | 2021 |
 | [`ultimate-i3wm-guide.jpg`](public/img/covers/ultimate-i3wm-guide.jpg) | [amjed omaf](https://unsplash.com/photos/two-computer-monitors-sitting-on-top-of-a-desk-xkG_QtMhTbo) | 2021 |
 | [`wacom-tablet-guide-for-linux.jpg`](public/img/covers/wacom-tablet-guide-for-linux.jpg) | [Firosnv. Photography](https://unsplash.com/photos/person-using-computer-on-brown-wooden-desk-58c1dnakdRQ) | 2021 |
-| [`cie-al-cs-resources.jpg`](public/img/covers/cie-al-cs-resources.jpg) | [Kelly Sikkema](https://unsplash.com/photos/person-writing-on-white-paper-xcvXS6wDCAY) | 2020 |
 | [`tcp-over-ssl-tunnel-sni-spoofing.jpg`](public/img/covers/tcp-over-ssl-tunnel-sni-spoofing.jpg) | [Jonathan](https://unsplash.com/photos/white-and-gray-cable-SwVkmowt7qA) | 2018 |
 | [`geonode-api-wrapper.jpg`](public/img/covers/geonode-api-wrapper.jpg) | [Arif Riyanto](https://unsplash.com/photos/person-coding-in-modern-workspace-G1N9kDHqBrQ) | 2019 |
 | [`windows-apps-without-microsoft-store.jpg`](public/img/covers/windows-apps-without-microsoft-store.jpg) | [Windows](https://unsplash.com/photos/person-using-black-laptop-computer-mTestvJZZzQ) | 2020 |
