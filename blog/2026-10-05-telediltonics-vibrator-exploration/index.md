@@ -1,7 +1,7 @@
 ---
-title: "Telediltonics vibrator exploration"
+title: "Pillow Talk in Plaintext"
 authors: [hirusha]
-tags: []
+tags: [iot,ble,teledildonics]
 draft: true
 ---
 
