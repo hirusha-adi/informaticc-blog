@@ -249,10 +249,13 @@ main {
 }
 
 /* Feed */
-.intro, .page-title { margin: 0 auto; padding: 32px 0; text-align: center; }
+.intro, .page-title { margin: 0 auto; text-align: center; }
+.page-title { padding: 32px 0; }
+.intro { padding: 44px 0 40px; }
 .intro h1, h1.page-title { font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
-.intro p, .page-title p { margin: 8px auto 0; max-width: 400px; line-height: 1.4; color: var(--muted-foreground); }
-.intro div { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.page-title p { margin: 8px auto 0; max-width: 400px; line-height: 1.4; color: var(--muted-foreground); }
+.intro p { margin: 16px auto 0; max-width: 400px; line-height: 1.5; color: var(--muted-foreground); }
+.intro div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 .intro svg { width: 14px; height: 14px; }
 .intro .primary, .profile .primary { background: linear-gradient(color-mix(in srgb, var(--primary), var(--background) 16%), var(--primary)) border-box; }
 .intro .primary:hover, .profile .primary:hover { background: var(--primary); }
@@ -509,7 +512,7 @@ dialog .results { max-height: 50dvh; }
   .archive a { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; }
   .archive svg { grid-area: 1 / 2; }
   .archive strong { grid-column: 1 / -1; }
-  .intro { padding: 24px 0 28px; }
+  .intro { padding: 32px 0; }
   .intro h1, .article-head h1 { font-size: 1.3rem; }
   .intro p { max-width: 320px; font-size: .9375rem; }
   .feed-tabs { gap: 0; }
