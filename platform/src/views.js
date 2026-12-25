@@ -139,8 +139,11 @@ function layoutPicker() {
   </details>`
 }
 
-function feedTabs(path) {
-  const tabs = { Latest: '/blog', Featured: '/blog/featured', Tutorials: tagUrl('tutorial'), Tags: '/blog/tags' }
+function feedTabs(path, allTags, featured) {
+  const tabs = { Latest: '/blog' }
+  if (featured.length || path === '/blog/featured') tabs.Featured = '/blog/featured'
+  if (allTags.some(([tag]) => tag === 'tutorial')) tabs.Tutorials = tagUrl('tutorial')
+  tabs.Tags = '/blog/tags'
   return `<nav class="feed-tabs" aria-label="Browse posts">
     ${Object.entries(tabs).map(([name, href]) =>
       `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
@@ -160,16 +163,18 @@ function intro() {
 
 export function listing({ posts, tag, allTags, urls, page, author, count, featured }) {
   const isHome = !tag && !author
+  const empty = urls[0] === '/blog/featured' ? 'No featured posts yet.' : 'No published posts yet.'
   const heading = author ? profile(author) : tag ? `<header class="tag-head">
       <h1 ${topicColor(tag)}>${topicName(tag)}</h1>
       <p>${count} ${count === 1 ? 'post' : 'posts'}</p>
     </header>` : page === 0 ? intro() : `<h1 class="page-title">Posts · Page ${page + 1}</h1>`
   return `${heading}
     <div class="listing-head">
-      ${isHome || tag === 'tutorial' ? feedTabs(urls[0]) : `<a href="/blog">${icon('arrow-left')} All posts</a>`}
-      <div class="controls">${tagFilter(allTags, tag)}${layoutPicker()}</div>
+      ${isHome || tag === 'tutorial' ? feedTabs(urls[0], allTags, featured) : `<a href="/blog">${icon('arrow-left')} All posts</a>`}
+      ${posts.length ? `<div class="controls">${tagFilter(allTags, tag)}${layoutPicker()}</div>` : ''}
     </div>
-    <div class="posts">${posts.map(post => preview(post, featured.includes(post))).join('')}</div>
+    ${posts.length ? `<div class="posts">${posts.map(post => preview(post, featured.includes(post))).join('')}</div>`
+      : `<p class="empty">${empty}</p>`}
     ${pagination(urls, page)}`
 }
 

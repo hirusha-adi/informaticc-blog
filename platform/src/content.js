@@ -7,6 +7,9 @@ import { renderMarkdown } from './markdown.js'
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const blog = join(root, '../blog')
 export const origin = 'https://informati.cc'
+export const postRedirects = new Map([
+  ['/blog/2025/10/2024-12-06-custom-systemd-services', '/blog/2024/12/06/custom-systemd-services'],
+])
 export const authors = parse(readFileSync(join(blog, 'authors.yml'), 'utf8'))
 export const tagSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const tagUrl = name => '/blog/tags/' + tagSlug(name)
@@ -35,7 +38,7 @@ function readPost(folder) {
   const article = renderMarkdown(source.slice(header[0].length), { directory, assetBase })
   return {
     ...article, url, date, slug, assetBase, directory, title: meta.title,
-    tags: meta.tags ?? [], authors: meta.authors ?? [],
+    tags: meta.tags ?? [], authors: meta.authors ?? [], featured: meta.featured,
     minutes: Math.max(1, Math.ceil(article.text.split(/\s+/).length / 220)),
   }
 }

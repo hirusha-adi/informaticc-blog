@@ -1,6 +1,7 @@
 import { copyFileSync, cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { authors, origin, readPages, readPosts, root, tagUrl } from './content.js'
+import { dirname, join, parse } from 'node:path'
+import { authors, origin, postRedirects, readPages, readPosts, root, tagUrl } from './content.js'
+import { selectFeatured } from './featured.js'
 import { archive, article, escape, layout, listing, notFound, reader, searchPage, tagIndex } from './views.js'
 
 const output = join(root, process.env.INFORMATICC_DEV ? '.dev' : 'build')
@@ -17,11 +18,7 @@ for (const post of posts) {
 const allTags = Array.from(tagged, ([name, group]) => [name, group.length])
   .sort(([a, n], [b, m]) => m - n || a.localeCompare(b))
 
-// Hand-picked posts, in display order. Ignore drafts and unpublished entries.
-const featured = [
-  'ultimate-i3wm-guide', 'cheap-image-hosting', 'basic-server-hardening',
-  'windows-aero-shake', 'cron-tutorial', 'wacom-tablet-guide-for-linux',
-].map(slug => posts.find(post => post.slug === slug)).filter(Boolean)
+const featured = selectFeatured(posts)
 const site = { posts, allTags, featured }
 
 function write(file, content) {
@@ -84,7 +81,12 @@ ${Array.from(urls, path => `<url><loc>${origin}${path}</loc></url>`).join('\n')}
 
 // Build from a clean tree so unpublishing a post removes its page and media.
 rmSync(output, { recursive: true, force: true })
-cpSync(join(root, 'public'), output, { recursive: true })
+const covers = join(root, 'public/img/covers')
+const publishedSlugs = new Set(posts.map(post => post.slug))
+cpSync(join(root, 'public'), output, {
+  recursive: true,
+  filter: file => dirname(file) !== covers || publishedSlugs.has(parse(file).name),
+})
 copyFileSync(join(root, 'node_modules/lucide-static/LICENSE'), join(output, 'lucide-license.txt'))
 mkdirSync(join(output, 'fonts'))
 for (const family of ['geist', 'geist-mono']) {
@@ -111,7 +113,9 @@ for (const key of Object.keys(authors)) {
   collection('/blog/authors/' + key, posts.filter(p => p.authors.includes(key)), { author: key })
 }
 redirect('/blog/authors', '/blog/authors/hirusha')
-redirect('/blog/2025/10/2024-12-06-custom-systemd-services', '/blog/2024/12/06/custom-systemd-services')
+for (const [legacy, canonical] of postRedirects) {
+  if (urls.has(canonical)) redirect(legacy, canonical)
+}
 for (const item of pages) {
   page(item.url, item.title, '', reader({ ...item, headings: item.headings.slice(1) }))
 }

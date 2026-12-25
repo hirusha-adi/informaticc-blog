@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { load } from 'cheerio/slim'
 import { parse } from 'yaml'
+import { postRedirects } from './content.js'
+import { isFeatured } from './featured.js'
 
 const output = join(import.meta.dirname, '../build')
 const blog = join(import.meta.dirname, '../../blog')
@@ -14,6 +16,7 @@ const files = new Set(readdirSync(output, { recursive: true })
 
 test('archive, feeds and search contain exactly the published posts', () => {
   const posts = new Set()
+  const picks = new Set()
   for (const folder of readdirSync(blog)) {
     const file = ['index.md', 'index.mdx'].map(name => join(blog, folder, name)).find(existsSync)
     const source = file && !/^(hidden-|[._])/.test(folder) && readFileSync(file, 'utf8').trim()
@@ -25,6 +28,7 @@ test('archive, feeds and search contain exactly the published posts', () => {
       continue
     }
     posts.add(path)
+    if (isFeatured(path.split('/').at(-1), meta)) picks.add(path)
   }
   const archive = load(read('/blog/archive/index.html'))
   const rss = load(read('/blog/rss.xml'), { xmlMode: true })
@@ -34,6 +38,17 @@ test('archive, feeds and search contain exactly the published posts', () => {
   assert.deepEqual(new Set(rss('item link').toArray().map(el => new URL(rss(el).text()).pathname)), posts)
   assert.deepEqual(new Set(atom('entry id').toArray().map(el => new URL(atom(el).text()).pathname)), posts)
   assert.deepEqual(new Set(search.filter(url => url.startsWith('/blog/'))), posts)
+  const featured = [...files].filter(file => /^\/blog\/featured(?:\/page\/\d+)?\/index\.html$/.test(file))
+  const links = featured.flatMap(file => load(read(file))('.post h2 a').toArray().map(a => a.attribs.href))
+  assert.deepEqual(new Set(links), picks)
+  assert.equal(links.length, picks.size)
+  for (const [legacy, canonical] of postRedirects) {
+    assert.equal(files.has(legacy + '/index.html'), posts.has(canonical), legacy)
+  }
+  const slugs = new Set([...posts].map(path => path.split('/').at(-1)))
+  for (const name of readdirSync(join(import.meta.dirname, '../public/img/covers'))) {
+    assert.equal(files.has('/img/covers/' + name), slugs.has(name.slice(0, name.lastIndexOf('.'))), name)
+  }
 })
 
 test('home, recommendations, topics and year links lead into the published archive', () => {
@@ -78,7 +93,7 @@ test('only illustrated posts load the image viewer, with browsing controls for m
 
 test('legacy routes, local links, article headings and images resolve in the static build', () => {
   for (const route of ['', '/blog', '/blog/archive', '/blog/tags', '/blog/authors/hirusha',
-    '/blog/2026/02/03/vmware-on-arch', '/legal', '/docs', '/search']) {
+    '/blog/featured', '/legal', '/docs', '/search']) {
     assert.ok(files.has(route + '/index.html'), 'Missing route ' + route)
   }
   for (const file of files) {
