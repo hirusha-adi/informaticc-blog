@@ -18,10 +18,10 @@
     </div>
     <div class="library-controls">
       <div class="between">
-        <h1>Posts <span id="count"></span></h1>
+        <h1>Posts <span id="count" aria-live="polite"></span></h1>
         <button id="new" class="btn outline"><i data-lucide="plus"></i> New post</button>
       </div>
-      <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search posts…" aria-label="Search posts"></label>
+      <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search title, slug or tag…" aria-label="Search posts"></label>
       <nav id="filters" aria-label="Filter posts">
         <button data-filter="all" aria-pressed="true">All</button>
         <button data-filter="published">Published</button>
@@ -30,6 +30,10 @@
       </nav>
     </div>
     <div id="posts" tabindex="-1"></div>
+    <div id="no-results" hidden>
+      <p></p>
+      <button id="reset-filters" class="btn outline">Clear filters</button>
+    </div>
     <a class="profile-link" target="_blank" rel="noopener" href="http://localhost:3000/">
       <img class="avatar" src="/img/hirusha.jpg" width="30" height="30" alt="">
       <span>View blog<small>localhost:3000</small></span><i data-lucide="arrow-up-right"></i>

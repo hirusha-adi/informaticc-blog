@@ -163,7 +163,12 @@ function list() {
     button.onclick = () => open(item.id)
     return button
   }))
-  if (!shown.length) $('#posts').textContent = 'No posts found.'
+  $('#no-results').hidden = shown.length > 0
+  if (!shown.length) {
+    const types = { all: 'posts', draft: 'drafts', published: 'published posts', featured: 'featured posts' }
+    $('#no-results p').textContent = query ? 'No ' + types[filter] + ' match your search.' : 'No ' + types[filter] + ' yet.'
+    $('#reset-filters').hidden = !query && filter === 'all'
+  }
 }
 
 function setFilter(next) {
@@ -175,6 +180,11 @@ function setFilter(next) {
   $('#posts').scrollTop = 0
 }
 $('#query').oninput = list
+$('#reset-filters').onclick = () => {
+  $('#query').value = ''
+  setFilter('all')
+  $('#query').focus()
+}
 for (const button of document.querySelectorAll('#filters button')) {
   button.onclick = () => setFilter(button.dataset.filter)
 }
