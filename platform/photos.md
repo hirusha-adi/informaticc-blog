@@ -16,3 +16,12 @@ Each photographer’s name links to the original photo. The blog serves local
 | [`sri-lanka-pensions-department-data-leak.jpg`](public/img/covers/sri-lanka-pensions-department-data-leak.jpg) | [Ravishka Samarakoon](https://unsplash.com/photos/a-flag-on-a-pole-next-to-a-palm-tree-HEJsY-c-Q1U) | 2023 |
 | [`debian-live-disable-password-policy.jpg`](public/img/covers/debian-live-disable-password-policy.jpg) | [Towfiqu barbhuiya](https://unsplash.com/photos/a-golden-padlock-sitting-on-top-of-a-keyboard-FnA5pAzqhMM) | 2021 |
 | [`basic-server-hardening.jpg`](public/img/covers/basic-server-hardening.jpg) | [Taylor Vick](https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4) | 2019 |
+| [`windows-aero-shake.jpg`](public/img/covers/windows-aero-shake.jpg) | [Christiann Koepke for Windows](https://unsplash.com/photos/black-laptop-computer-on-round-table-on-a-surface-laptop-C6T6vr1sQI0) | 2020 |
+| [`shared-home-folders.jpg`](public/img/covers/shared-home-folders.jpg) | [Wesley Tingey](https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE) | 2020 |
+| [`cron-tutorial.jpg`](public/img/covers/cron-tutorial.jpg) | [Michelen Studios](https://unsplash.com/photos/white-and-silver-alarm-clock-mlWVqG1l78U) | 2020 |
+| [`custom-systemd-services.jpg`](public/img/covers/custom-systemd-services.jpg) | [Lukas](https://unsplash.com/photos/a-computer-screen-with-a-lot-of-data-on-it-MU8w72PzRow) | 2021 |
+| [`ultimate-i3wm-guide.jpg`](public/img/covers/ultimate-i3wm-guide.jpg) | [amjed omaf](https://unsplash.com/photos/two-computer-monitors-sitting-on-top-of-a-desk-xkG_QtMhTbo) | 2021 |
+| [`wacom-tablet-guide-for-linux.jpg`](public/img/covers/wacom-tablet-guide-for-linux.jpg) | [Firosnv. Photography](https://unsplash.com/photos/person-using-computer-on-brown-wooden-desk-58c1dnakdRQ) | 2021 |
+| [`cie-al-cs-resources.jpg`](public/img/covers/cie-al-cs-resources.jpg) | [Kelly Sikkema](https://unsplash.com/photos/person-writing-on-white-paper-xcvXS6wDCAY) | 2020 |
+| [`tcp-over-ssl-tunnel-sni-spoofing.jpg`](public/img/covers/tcp-over-ssl-tunnel-sni-spoofing.jpg) | [Jonathan](https://unsplash.com/photos/white-and-gray-cable-SwVkmowt7qA) | 2018 |
+| [`geonode-api-wrapper.jpg`](public/img/covers/geonode-api-wrapper.jpg) | [Arif Riyanto](https://unsplash.com/photos/person-coding-in-modern-workspace-G1N9kDHqBrQ) | 2019 |
