@@ -24,6 +24,21 @@ The **first** paragraph.
   assert.deepEqual(headings.map(h => h.id), ['a-title', 'a-title-1'])
 })
 
+test('the viewer counts remote and repeated images while preserving explicit links', () => {
+  const src = 'https://example.org/photo.jpg'
+  const { html, images, imageCount } = renderMarkdown(`
+![First](${src})
+
+[![Second](${src})](https://example.org/)
+  `, { directory: import.meta.dirname, assetBase: '/pictures' })
+  const $ = load(html)
+  assert.equal(imageCount, 2)
+  assert.equal(images.size, 0)
+  assert.equal($('a.full-size').attr('href'), src)
+  assert.equal($('a').length, 2)
+  assert.equal($('a').last().attr('href'), 'https://example.org/')
+})
+
 test('renders admonitions, collapsible details and escaped code', () => {
   const { html } = renderMarkdown(`
 :::warning Note

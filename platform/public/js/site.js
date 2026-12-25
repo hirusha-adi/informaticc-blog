@@ -71,7 +71,7 @@ if (filter) {
 }
 
 // Only fetch the full-text index on the first search.
-const dialog = select('dialog')
+const dialog = select('.search-dialog')
 const input = select('.search-bar input')
 const results = select('.results')
 const statusLine = select('.search-status')

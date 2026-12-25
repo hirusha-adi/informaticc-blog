@@ -86,9 +86,6 @@ function resolveLinks($, assetBase, directory, images) {
     if (directory && element.name === 'img') {
       const { width, height } = imageSize(readFileSync(join(directory, file)))
       $(element).attr({ width, height })
-      if (!$(element).parents('a').length) {
-        $(element).wrap('<a class="full-size"></a>').parent().attr('href', $(element).attr('src'))
-      }
     }
   })
 }
@@ -102,11 +99,19 @@ export function renderMarkdown(source, { directory, assetBase } = {}) {
   $('details > summary').append(icon('chevron-down'))
   if (source.includes('ManualSetup')) renderPackagePickers($, directory)
   if (assetBase) resolveLinks($, assetBase, directory, images)
+  // Keep full-size links usable without the viewer, including for remote images.
+  const pictures = $('img[src]')
+  if (directory) pictures.each((_, element) => {
+    const img = $(element)
+    if (!img.parents('a').length) {
+      img.wrap('<a class="full-size"></a>').parent().attr('href', img.attr('src'))
+    }
+  })
   const headings = $('h1,h2,h3,h4,h5,h6').toArray().map(element => ({
     level: Number(element.name[1]),
     id: $(element).attr('id'),
     text: plain($(element).text()),
   }))
   const excerpt = $.root().children('p').toArray().map(p => plain($(p).text())).find(Boolean) || ''
-  return { html: $.html(), headings, text: plain($.root().text()), excerpt, images }
+  return { html: $.html(), headings, text: plain($.root().text()), excerpt, images, imageCount: pictures.length }
 }

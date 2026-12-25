@@ -296,9 +296,10 @@ kbd svg { width: 12px; height: 12px; }
 .empty h1 { margin-block: 14px 26px; }
 
 /* Command search */
-dialog { width: min(560px, 92vw); color: var(--foreground); padding: 0; background: none; border: 0; margin: 16dvh auto auto; overflow: visible; }
+dialog { color: var(--foreground); padding: 0; }
 dialog::backdrop { background: rgb(0 0 0 / .58); }
 body:has(dialog[open]) { overflow: hidden; }
+.search-dialog { width: min(560px, 92vw); background: none; border: 0; margin: 16dvh auto auto; overflow: visible; }
 .search-box { border-radius: var(--radius-lg); overflow: hidden; }
 dialog .search-box:focus-within { box-shadow: var(--shadow-popover); border-color: var(--input); }
 .reader .search-box { margin-top: 28px; }

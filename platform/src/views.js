@@ -93,7 +93,7 @@ export function layout({ title, url, active, description, body }) {
       <a href="${repository}">GitHub ${icon('arrow-up-right')}</a></nav>
     </div>
   </footer>
-  ${url !== '/search' ? `<dialog aria-label="Search posts">${searchBox(true)}</dialog>` : ''}
+  ${url !== '/search' ? `<dialog class="search-dialog" aria-label="Search posts">${searchBox(true)}</dialog>` : ''}
 </body>
 </html>`
 }
@@ -224,6 +224,31 @@ export function reader({ headings, html }, header = '', footer = '') {
   </div>`
 }
 
+function imageViewer({ title, imageCount }) {
+  if (!imageCount) return ''
+  return `<dialog class="image-viewer" aria-label="Image viewer">
+    <div class="viewer-bar">
+      ${icon('images')}<span class="viewer-count" role="status"></span>
+      <span class="viewer-title">${escape(title)}</span>
+      <button class="btn ghost icon-button viewer-zoom" type="button" aria-label="Zoom in" title="Zoom in">
+        ${icon('zoom-in')}${icon('zoom-out')}
+      </button>
+      <a class="btn ghost icon-button viewer-original" target="_blank" rel="noopener" aria-label="Open original in new tab" title="Open original in new tab">${icon('external-link')}</a>
+      <button class="btn ghost icon-button viewer-close" type="button" aria-label="Close image viewer" title="Close (Esc)" autofocus>${icon('x')}</button>
+    </div>
+    <div class="viewer-stage">
+      <img alt="" draggable="false">
+      <span role="status">${icon('loader-circle')} Loading image…</span>
+      <p role="status" hidden>${icon('image-off')} This image couldn’t load.</p>
+    </div>
+    ${imageCount > 1 ? `
+      <button class="btn outline icon-button viewer-prev" type="button" aria-label="Previous image" aria-keyshortcuts="ArrowLeft" title="Previous image (Left arrow)">${icon('chevron-left')}</button>
+      <button class="btn outline icon-button viewer-next" type="button" aria-label="Next image" aria-keyshortcuts="ArrowRight" title="Next image (Right arrow)">${icon('chevron-right')}</button>
+      <div class="viewer-thumbs" role="group" aria-label="Images in this post"></div>` : ''}
+  </dialog>
+  <script type="module" src="/js/viewer.js"></script>`
+}
+
 export function article(post, newer, older) {
   const header = `<header class="article-head">
     <a class="back btn ghost" href="/blog">${icon('arrow-left')} All posts</a>
@@ -235,7 +260,7 @@ export function article(post, newer, older) {
     ${tags(post)}
   </header>`
   const footer = `<nav class="adjacent" aria-label="Other posts">${adjacent(newer, 'newer')}${adjacent(older, 'older')}</nav>`
-  return reader(post, header, footer)
+  return reader(post, header, footer) + imageViewer(post)
 }
 
 export function searchPage() {

@@ -36,6 +36,23 @@ test('archive, feeds and search contain exactly the published posts', () => {
   assert.deepEqual(new Set(search.filter(url => url.startsWith('/blog/'))), posts)
 })
 
+test('only illustrated posts load the image viewer, with browsing controls for multiple images', () => {
+  for (const file of files) {
+    if (!file.endsWith('.html')) continue
+    const $ = load(read(file))
+    const pictures = $('.article-head ~ .prose img[src]')
+    const viewer = $('dialog.image-viewer')
+    assert.equal(viewer.length, Number(pictures.length > 0), file)
+    assert.equal($('script[src="/js/viewer.js"]').length, viewer.length, file)
+    assert.equal(viewer.find('.viewer-thumbs').length, Number(pictures.length > 1), file)
+    for (const img of pictures) {
+      const link = $(img).closest('a')
+      assert.ok(link.attr('href'), file)
+      if (link.hasClass('full-size')) assert.equal(link.attr('href'), img.attribs.src, file)
+    }
+  }
+})
+
 test('legacy routes, local links, article headings and images resolve in the static build', () => {
   for (const route of ['', '/blog', '/blog/archive', '/blog/tags', '/blog/authors/hirusha',
     '/blog/high-school-study-resources', '/blog/2026/02/03/vmware-on-arch', '/legal', '/docs', '/search']) {

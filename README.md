@@ -31,6 +31,7 @@ Write the opening paragraph here. The post list uses it as the preview.
 
 - The folder determines the URL, such as `/blog/YYYY/MM/DD/my-post`. Undated folders use the folder name directly and need a `date: YYYY-MM-DD` field.
 - Put images beside the Markdown. The build copies PNG, JPEG, GIF, WebP and AVIF files referenced in published posts. Local ZIP attachments are excluded.
+- The image viewer follows the order of images in each post, including images inside collapsed sections. Click an image to open it, then use thumbnails, arrow keys or swipes to browse. Press Escape to return to the post.
 - Set `draft: true` to keep a post out of the build. Empty files, `hidden-*` folders, backups and files ending in `.hidden` are also omitted. A future date alone does not hide a post.
 - The renderer accepts trusted Markdown and embedded HTML. It supports the existing `index.mdx` package pickers by reading their data, without running JSX or arbitrary JavaScript imports.
 - Edit [authors.yml](blog/authors.yml) for the profile and social links. The cover mappings in [icons.js](platform/src/icons.js) use product logos, icons, CSS and local post images. New posts get a fallback cover automatically.
