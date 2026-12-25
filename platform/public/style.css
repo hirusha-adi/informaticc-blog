@@ -504,7 +504,6 @@ dialog .results { max-height: 50dvh; }
   .post .cover { width: 24%; aspect-ratio: 1; }
   .post h2 { font-size: .875rem; }
   .post-copy p { font-size: .8rem; line-height: 1.27; }
-  .post .author { display: none; }
   .post .byline > * { margin-right: 6px; }
   .post .byline > :not(.topic)::after { margin-left: 6px; }
   [data-view=grid] .posts { grid-template-columns: minmax(0, 1fr); }

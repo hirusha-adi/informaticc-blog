@@ -88,7 +88,6 @@ function tagLink(tag) {
 function byline(post, full = false) {
   return `<div class="byline">
     ${date(post.date)}
-    ${post.authors.map(key => `<a class="author" href="/blog/authors/${key}">${escape(authors[key].name)}</a>`).join('')}
     <span class="duration">${post.minutes} min read</span>
     ${post.tags.slice(0, full ? undefined : 1).map(tagLink).join('')}
   </div>`
