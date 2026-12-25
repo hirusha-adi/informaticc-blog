@@ -14,8 +14,8 @@ export const authors = parse(readFileSync(join(blog, 'authors.yml'), 'utf8'))
 export const tagSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const tagUrl = name => '/blog/tags/' + tagSlug(name)
 
-function readPost(folder) {
-  const directory = join(blog, folder)
+function readPost(parent, folder, drafts) {
+  const directory = join(parent, folder)
   const filename = ['index.md', 'index.mdx'].map(name => join(directory, name)).find(existsSync)
   if (!filename) return
   const source = readFileSync(filename, 'utf8')
@@ -24,31 +24,44 @@ function readPost(folder) {
   const header = source.match(/^---\r?\n([\s\S]*?)\r?\n---\s*\n/)
   if (!header) throw new Error(`Missing front matter in ${filename}`)
   const meta = parse(header[1])
-  if (meta.draft || meta.hidden) return
   const dated = folder.match(/^(\d{4}-\d\d-\d\d)-(.+)$/)
   const slug = dated?.[2] ?? folder
+  const url = dated ? `/blog/${dated[1].replaceAll('-', '/')}/${slug}` : `/blog/${slug}`
+  if (meta.draft || meta.hidden) {
+    drafts.add(url)
+    return
+  }
   // One undated folder uses a US-style date. Always use UTC calendar dates.
   const date = String(meta.date ?? dated?.[1]).replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,
     (_, month, day, year) => `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`)
   if (!meta.title || !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date))) {
     throw new Error(`Missing title or invalid date in ${filename}`)
   }
-  const url = dated ? `/blog/${dated[1].replaceAll('-', '/')}/${slug}` : `/blog/${slug}`
   const assetBase = '/media/' + folder
-  const article = renderMarkdown(source.slice(header[0].length), { directory, assetBase })
   return {
-    ...article, url, date, slug, assetBase, directory, title: meta.title,
+    body: source.slice(header[0].length), url, date, slug, assetBase, directory, title: meta.title,
     tags: meta.tags ?? [], authors: meta.authors ?? [], featured: meta.featured,
-    minutes: Math.max(1, Math.ceil(article.text.split(/\s+/).length / 220)),
   }
 }
 
-export function readPosts() {
-  return readdirSync(blog, { withFileTypes: true })
+export function readPosts(directory = blog) {
+  // Collect draft URLs before rendering any article that might link to them.
+  const drafts = new Set()
+  const posts = readdirSync(directory, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && !/^(?:[._]|hidden-)/.test(entry.name))
-    .map(entry => readPost(entry.name))
+    .map(entry => readPost(directory, entry.name, drafts))
     .filter(Boolean)
     .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
+  function isDraftLink(href) {
+    const url = URL.parse(href, origin)
+    if (url?.origin !== origin) return false
+    const path = url.pathname.replace(/\/$/, '')
+    return drafts.has(postRedirects.get(path) ?? path)
+  }
+  return posts.map(({ body, ...post }) => {
+    const article = renderMarkdown(body, { directory: post.directory, assetBase: post.assetBase, isDraftLink })
+    return { ...post, ...article, minutes: Math.max(1, Math.ceil(article.text.split(/\s+/).length / 220)) }
+  })
 }
 
 export function readPages() {

@@ -110,7 +110,7 @@ function resolveLinks($, assetBase, directory, images, readAsset) {
 
 const plain = text => text.replace(/\s+/g, ' ').trim()
 
-export function renderMarkdown(source, { directory, assetBase,
+export function renderMarkdown(source, { directory, assetBase, isDraftLink,
   readAsset = file => readFileSync(join(directory, file)) } = {}) {
   const $ = load(md.render(source), { recognizeSelfClosing: true, encodeEntities: 'utf8' })
   const images = new Set()
@@ -118,6 +118,10 @@ export function renderMarkdown(source, { directory, assetBase,
   $('details > summary').append(icon('chevron-down'))
   if (source.includes('ManualSetup')) renderPackagePickers($, readAsset)
   if (assetBase) resolveLinks($, assetBase, directory, images, readAsset)
+  // Keep the text of a link to a draft. Republishing restores the link automatically.
+  if (isDraftLink) $('a[href]').each((_, link) => {
+    if (isDraftLink($(link).attr('href'))) $(link).replaceWith($(link).contents())
+  })
   // Keep full-size links usable without the viewer, including for remote images.
   const pictures = $('img[src]')
   if (directory) pictures.each((_, element) => {
