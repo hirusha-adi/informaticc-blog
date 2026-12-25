@@ -37,5 +37,4 @@ Each photographer’s name links to the original photo. The blog serves local
 | [`arch-linux-aur-guide.jpg`](public/img/covers/arch-linux-aur-guide.jpg) | [Douglas Lopes](https://unsplash.com/photos/a-computer-desk-with-two-monitors-and-a-mouse-OQT9s7fHeO0) | 2021 |
 | [`common-ubuntu-packages.jpg`](public/img/covers/common-ubuntu-packages.jpg) | [Jake Walker](https://unsplash.com/photos/green-computer-code-on-screen-MPKQiDpMyqU) | 2020 |
 | [`acceess-latest-edexcel-past-papers.jpg`](public/img/covers/acceess-latest-edexcel-past-papers.jpg) | [Nguyen Dang Hoang Nhu](https://unsplash.com/photos/white-and-black-pencil-beside-white-paper-FrzGKG2Yvpw) | 2020 |
-| [`high-school-study-resources.jpg`](public/img/covers/high-school-study-resources.jpg) | [Kiy Turk](https://unsplash.com/photos/pile-of-assorted-color-notebooks-on-brown-wooden-table-WiAxPadtLFQ) | 2019 |
 | [`ssh-setup.jpg`](public/img/covers/ssh-setup.jpg) | [FlyD](https://unsplash.com/photos/red-padlock-on-black-computer-keyboard-OQptsc4P3NM) | 2021 |

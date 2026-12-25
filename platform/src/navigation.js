@@ -2,7 +2,7 @@ import { authors, tagUrl } from './content.js'
 import { brand, cover, escape, icon } from './icons.js'
 
 const authorUrl = '/blog/authors/hirusha'
-const links = { Home: '/blog', Tags: '/blog/tags', Archive: '/blog/archive', 'Study resources': '/blog/high-school-study-resources', About: authorUrl }
+const links = { Home: '/blog', Tags: '/blog/tags', Archive: '/blog/archive', About: authorUrl }
 const topicNames = { linux: 'Linux', nvidia: 'NVIDIA', sysadmin: 'Sysadmin', 'self-hosting': 'Self-hosting', api: 'API', ssh: 'SSH', vmware: 'VMware', al: 'A/L', ol: 'O/L', ltsc: 'LTSC', aur: 'AUR' }
 const topics = ['linux', 'windows', 'tutorial', 'sysadmin', 'security', 'self-hosting', 'customization', 'hacking', 'python', 'study', 'news', 'health']
 const colors = ['#f28513', '#3578ef', '#139da9', '#8b5cf6', '#e74286', '#0fb985', '#b351db', '#ea523a', '#2699cc', '#ce9518', '#6e6ee1', '#2da447']
@@ -62,7 +62,7 @@ export function subscribeDialog() {
 export function sidebar({ posts, allTags }, url, active) {
   const years = Object.groupBy(posts, post => post.date.slice(0, 4))
   const available = new Set(allTags.map(([tag]) => tag))
-  const current = url === links['Study resources'] ? 'Study resources' : active === 'Blog' ? 'Home' : active
+  const current = active === 'Blog' ? 'Home' : active
   return `<aside id="navigation" class="sidebar">
     <div class="drawer-head">Menu<button type="button" class="btn ghost icon-button" aria-label="Close menu">${icon('x')}</button></div>
     <nav class="side-links" aria-label="Main">

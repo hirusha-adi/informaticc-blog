@@ -78,7 +78,7 @@ test('only illustrated posts load the image viewer, with browsing controls for m
 
 test('legacy routes, local links, article headings and images resolve in the static build', () => {
   for (const route of ['', '/blog', '/blog/archive', '/blog/tags', '/blog/authors/hirusha',
-    '/blog/high-school-study-resources', '/blog/2026/02/03/vmware-on-arch', '/legal', '/docs', '/search']) {
+    '/blog/2026/02/03/vmware-on-arch', '/legal', '/docs', '/search']) {
     assert.ok(files.has(route + '/index.html'), 'Missing route ' + route)
   }
   for (const file of files) {
