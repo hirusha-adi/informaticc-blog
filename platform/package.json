@@ -1,0 +1,32 @@
+{
+  "name": "informaticc",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "npm run dev",
+    "build": "node src/build.js",
+    "preview": "node src/server.js --preview",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "cheerio": "^1.2.0",
+    "chokidar": "^6.0.1",
+    "highlight.js": "^11.13.0",
+    "image-size": "^2.4.0",
+    "json5": "^2.2.3",
+    "lucide-static": "^1.96.0",
+    "markdown-it": "^14.4.0",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-container": "^4.0.0",
+    "sirv": "^3.0.2",
+    "yaml": "^2.9.1"
+  }
+}

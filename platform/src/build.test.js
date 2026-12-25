@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { load } from 'cheerio/slim'
+import { parse } from 'yaml'
+
+const output = join(import.meta.dirname, '../build')
+const blog = join(import.meta.dirname, '../../blog')
+const read = file => readFileSync(join(output, file), 'utf8')
+const files = new Set(readdirSync(output, { recursive: true })
+  .filter(file => statSync(join(output, file)).isFile())
+  .map(file => '/' + file.replaceAll('\\', '/')))
+
+test('archive, feeds and search contain exactly the published posts', () => {
+  const posts = new Set()
+  for (const folder of readdirSync(blog)) {
+    const file = ['index.md', 'index.mdx'].map(name => join(blog, folder, name)).find(existsSync)
+    const source = file && !/^(hidden-|[._])/.test(folder) && readFileSync(file, 'utf8').trim()
+    const meta = source && parse(source.split(/^---\s*$/m)[1])
+    const path = '/blog/' + folder.replace(/^(\d{4})-(\d\d)-(\d\d)-/, '$1/$2/$3/')
+    if (!meta || meta.hidden || meta.draft) {
+      assert.ok(!files.has(path + '/index.html'), `Published page for ${folder}`)
+      assert.ok(!existsSync(join(output, 'media', folder)), `Published media for ${folder}`)
+      continue
+    }
+    posts.add(path)
+  }
+  const archive = load(read('/blog/archive/index.html'))
+  const rss = load(read('/blog/rss.xml'), { xmlMode: true })
+  const atom = load(read('/blog/atom.xml'), { xmlMode: true })
+  const search = JSON.parse(read('/search.json')).map(item => item.url)
+  assert.deepEqual(new Set(archive('main a').toArray().map(a => a.attribs.href)), posts)
+  assert.deepEqual(new Set(rss('item link').toArray().map(el => new URL(rss(el).text()).pathname)), posts)
+  assert.deepEqual(new Set(atom('entry id').toArray().map(el => new URL(atom(el).text()).pathname)), posts)
+  assert.deepEqual(new Set(search.filter(url => url.startsWith('/blog/'))), posts)
+})
+
+test('legacy routes, local links, article headings and images resolve in the static build', () => {
+  for (const route of ['', '/blog', '/blog/archive', '/blog/tags', '/blog/authors/hirusha',
+    '/blog/high-school-study-resources', '/blog/2026/02/03/vmware-on-arch', '/legal', '/docs', '/search']) {
+    assert.ok(files.has(route + '/index.html'), 'Missing route ' + route)
+  }
+  for (const file of files) {
+    if (!file.endsWith('.html')) continue
+    const $ = load(read(file))
+    const ids = new Set($('[id]').toArray().map(el => el.attribs.id))
+    for (const el of $('a[href], img[src], script[src], link[rel="stylesheet"], link[rel="icon"], link[rel="preload"]')) {
+      const path = el.attribs.href ?? el.attribs.src
+      const url = new URL(path, 'https://informati.cc' + file)
+      if (url.origin !== 'https://informati.cc') continue
+      const target = decodeURIComponent(url.pathname).replace(/\/$/, '')
+      const message = `${file} links to missing ${path}`
+      assert.ok(files.has(target + '/index.html') || files.has(target), message)
+      if (path.startsWith('#')) {
+        assert.ok(ids.has(decodeURIComponent(path.slice(1))), message)
+      }
+    }
+  }
+})

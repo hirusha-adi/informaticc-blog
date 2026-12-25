@@ -1,0 +1,135 @@
+.prose {
+  color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.prose :is(h1,h2,h3,h4,h5,h6) {
+  scroll-margin-top: var(--scroll-offset);
+  margin: 2.25rem 0 1rem;
+  color: var(--foreground);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.prose h1 { font-size: clamp(1.875rem, 4vw, 2.25rem); letter-spacing: -.04em; font-weight: 700; }
+.prose h2 { margin-top: 3rem; font-size: clamp(1.45rem, 3vw, 1.75rem); letter-spacing: -.035em; }
+.prose h3 { font-size: 1.25rem; }
+.prose :is(h4,h5,h6) { font-size: 1.0625rem; }
+.prose :where(p,ul,ol,blockquote,pre,.code-block,details,.admonition,.package-picker,iframe,.table-scroll) { margin: 1.35rem 0; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(h1,h2,h3,h4,h5,h6) + :where(p,ol,ul) { margin-top: 0; }
+.prose strong { color: var(--foreground); font-weight: 600; }
+.prose a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+.prose blockquote { border-left: 3px solid var(--border); padding-left: 1.25rem; font-style: italic; }
+.prose :is(ul,ol) { padding-left: 1.45rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { padding-left: .25rem; }
+.prose li + li { margin-top: .45rem; }
+.prose li :is(ul,ol,p) { margin-block: .5rem; }
+.prose li::marker { color: var(--muted-foreground); }
+
+/* Screenshots and embeds */
+.prose .full-size { display: block; cursor: zoom-in; width: fit-content; margin-inline: auto; max-width: 100%; }
+/* Keep intrinsic width and aspect ratio while lazy images are still loading. */
+.prose img { display: block; height: auto; max-width: 100%; max-height: 82svh; object-fit: contain; margin: 1.6rem auto; border-radius: var(--radius); }
+.prose iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
+
+.prose :is(.table-scroll,details,.admonition,.package-picker,.code-block,pre) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prose .table-scroll { overflow: auto; }
+.prose table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; line-height: 1.5; }
+.prose :is(th,td) { padding: .75rem 1rem; overflow-wrap: normal; }
+.prose th { background: var(--muted); font-weight: 500; color: var(--foreground); }
+.prose tbody tr { border-top: 1px solid var(--border); }
+.prose tbody tr:hover { background: color-mix(in oklab, var(--muted) 50%, transparent); }
+
+/* Collapsible sections and callouts */
+.prose details { padding-inline: 1rem; }
+.prose summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; color: var(--foreground); cursor: pointer; font-size: .9375rem; font-weight: 500; }
+.prose summary::-webkit-details-marker { display: none; }
+.prose summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.prose summary svg { flex: none; width: 1rem; color: var(--muted-foreground); }
+.prose details[open] > summary { border-bottom: 1px solid var(--border); }
+.prose details[open] > summary svg { transform: rotate(180deg); }
+.prose .admonition {
+  --tone: var(--foreground);
+  position: relative;
+  background: var(--card);
+  padding: .95rem 1rem .95rem 2.75rem;
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+.prose .admonition-tip { --tone: light-dark(#047857, #6ee7b7); }
+.prose :is(.admonition-warning,.admonition-caution) { --tone: light-dark(#92400e, #fcd34d); }
+.prose .admonition-danger { --tone: var(--destructive); }
+.prose .admonition > svg { position: absolute; top: 1.16rem; left: 1rem; width: 1.0625rem; height: 1.0625rem; color: var(--tone); }
+.prose .admonition > strong { color: var(--card-foreground); }
+.prose .admonition > :is(p,ul,ol) { margin-block: .5rem 0; }
+
+/* The code toolbar is added by JavaScript. Plain pre elements work without it. */
+.prose :is(pre,code,textarea) { font-family: var(--font-mono); }
+.prose :not(pre) > code { font-size: .86em; font-weight: 500; padding: .13em .33em; border-radius: 5px; background: var(--muted); color: var(--foreground); }
+.prose :is(.code-block,pre) { background: color-mix(in oklab, var(--muted) 60%, var(--background)); color: var(--foreground); }
+.prose pre { overflow: auto; padding: 1rem 1.125rem; font-size: .85rem; line-height: 1.7; tab-size: 4; }
+.prose pre code { display: block; width: max-content; font-size: inherit; }
+.prose .code-block { overflow: hidden; }
+.prose .code-block pre { margin: 0; border: 0; border-radius: 0; }
+.prose .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .25rem .4rem .25rem 1.125rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.prose .code-bar > span { font: 500 .78rem var(--font-mono); }
+.prose :is(.hljs-comment,.hljs-quote) { color: light-dark(#606570, #a1a1aa); }
+.prose :is(.hljs-keyword,.hljs-selector-tag,.hljs-deletion) { color: light-dark(#ae253a, #ff929f); }
+.prose :is(.hljs-title,.hljs-name,.hljs-built_in) { color: light-dark(#6939ac, #c7afff); }
+.prose :is(.hljs-string,.hljs-addition,.hljs-regexp) { color: light-dark(#076450, #93dfc4); }
+.prose :is(.hljs-number,.hljs-literal,.hljs-attr,.hljs-attribute) { color: light-dark(#135fb7, #91caff); }
+.prose :is(.hljs-variable,.hljs-type,.hljs-meta) { color: light-dark(#904407, #ffc491); }
+
+/* Interactive install commands in the package guides */
+.prose .package-picker { padding: clamp(1rem, 3vw, 1.5rem); background: var(--card); color: var(--card-foreground); font-size: .875rem; }
+.prose fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem 1rem; margin: 0 0 1.5rem; border: 0; padding: 0; min-width: 0; }
+.prose legend { padding: 0; margin-bottom: .6rem; font-size: 1rem; font-weight: 600; letter-spacing: -.015em; }
+.prose label { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+.prose .checkbox { flex: none; display: grid; place-items: center; }
+.prose .checkbox input, .prose .checkbox svg { grid-area: 1 / 1; }
+.prose .checkbox input {
+  appearance: none;
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--ring);
+  border-radius: 4px;
+  background: var(--background);
+  cursor: pointer;
+}
+.prose .checkbox svg { width: .875rem; height: .875rem; color: var(--primary-foreground); pointer-events: none; stroke-width: 2.5; }
+.prose .checkbox input:checked { background: var(--primary); border-color: var(--primary); }
+.prose .checkbox input:not(:checked) + svg { visibility: hidden; }
+@media (forced-colors: active) {
+  .prose .checkbox input { appearance: auto; }
+  .prose .checkbox svg { display: none; }
+}
+.prose textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: .875rem;
+  padding: .75rem;
+  resize: vertical;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--input);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: .85rem;
+  line-height: 1.6;
+}

@@ -1,0 +1,61 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parse } from 'yaml'
+import { renderMarkdown } from './markdown.js'
+
+export const root = fileURLToPath(new URL('../', import.meta.url))
+export const blog = join(root, '../blog')
+export const origin = 'https://informati.cc'
+export const authors = parse(readFileSync(join(blog, 'authors.yml'), 'utf8'))
+export const tagSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const tagUrl = name => '/blog/tags/' + tagSlug(name)
+
+function readPost(folder) {
+  const directory = join(blog, folder)
+  const filename = ['index.md', 'index.mdx'].map(name => join(directory, name)).find(existsSync)
+  if (!filename) return
+  const source = readFileSync(filename, 'utf8')
+  if (!source.trim()) return
+
+  const header = source.match(/^---\r?\n([\s\S]*?)\r?\n---\s*\n/)
+  if (!header) throw new Error(`Missing front matter in ${filename}`)
+  const meta = parse(header[1])
+  if (meta.draft || meta.hidden) return
+  const dated = folder.match(/^(\d{4}-\d\d-\d\d)-(.+)$/)
+  const slug = dated?.[2] ?? folder
+  // One undated folder uses a US-style date. Always use UTC calendar dates.
+  const date = String(meta.date ?? dated?.[1]).replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,
+    (_, month, day, year) => `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`)
+  if (!meta.title || !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date))) {
+    throw new Error(`Missing title or invalid date in ${filename}`)
+  }
+  const url = dated ? `/blog/${dated[1].replaceAll('-', '/')}/${slug}` : `/blog/${slug}`
+  const assetBase = '/media/' + folder
+  const article = renderMarkdown(source.slice(header[0].length), { directory, assetBase })
+  return {
+    ...article, url, date, slug, assetBase, directory, title: meta.title,
+    tags: meta.tags ?? [], authors: meta.authors ?? [],
+    minutes: Math.max(1, Math.ceil(article.text.split(/\s+/).length / 220)),
+  }
+}
+
+export function readPosts() {
+  return readdirSync(blog, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !/^(?:[._]|hidden-)/.test(entry.name))
+    .map(entry => readPost(entry.name))
+    .filter(Boolean)
+    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
+}
+
+export function readPages() {
+  const pages = join(root, 'pages')
+  return readdirSync(pages, { recursive: true }).filter(file => file.endsWith('.md')).map(file => {
+    const url = '/' + file.replaceAll('\\', '/').slice(0, -3)
+    const page = renderMarkdown(readFileSync(join(pages, file), 'utf8'), { assetBase: '/docs' })
+    if (url === '/docs/oop-concepts-dunder') {
+      page.html = page.html.replace('href="#constructor-__init__"', 'href="/docs/oop-concepts-nodes#constructor-__init__"')
+    }
+    return { ...page, url, title: page.headings[0].text }
+  })
+}

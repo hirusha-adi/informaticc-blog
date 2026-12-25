@@ -1,12 +1,11 @@
 # Dependencies
-/node_modules
+node_modules
 
 # Production
-/build
+build
 
-# Generated files
-.docusaurus
-.cache-loader
+# Local development site
+/platform/.dev/
 
 # Misc
 .DS_Store
