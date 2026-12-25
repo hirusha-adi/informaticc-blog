@@ -11,7 +11,9 @@ const repository = 'https://github.com/hirusha-adi/informaticc-blog'
 function header(active) {
   return `<header class="site-header">
     <div class="wrap bar">
-      <a class="wordmark" href="/" aria-label="informati.cc home">${icon('layers')}informati.cc</a>
+      <a class="wordmark" href="/" aria-label="informati.cc home">
+        <img src="/img/logo.png" width="1170" height="145" alt="informati.cc">
+      </a>
       <nav id="navigation" aria-label="Main">
         ${Object.entries(nav).map(([name, href]) =>
           `<a class="btn ghost" href="${href}"${active === name ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
@@ -66,7 +68,7 @@ export function layout({ title, url, active, description, body }) {
   <link rel="canonical" href="${origin}${url}">
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="informati.cc">
   <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="informati.cc">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/icon.png" type="image/png">
   <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {

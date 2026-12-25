@@ -1,7 +1,6 @@
 import { copyFileSync, cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { authors, origin, readPages, readPosts, root, tagUrl } from './content.js'
-import { icon } from './icons.js'
 import { archive, article, escape, layout, listing, notFound, reader, searchPage, tagIndex } from './views.js'
 
 const output = join(root, process.env.INFORMATICC_DEV ? '.dev' : 'build')
@@ -79,7 +78,6 @@ ${Array.from(urls, path => `<url><loc>${origin}${path}</loc></url>`).join('\n')}
 // Build from a clean tree so unpublishing a post removes its page and media.
 rmSync(output, { recursive: true, force: true })
 cpSync(join(root, 'public'), output, { recursive: true })
-write('favicon.svg', icon('layers').replace('viewBox="0 0 24 24"', 'viewBox="-4 -4 32 32" style="background:#171717;color:white;border-radius:6px"'))
 copyFileSync(join(root, 'node_modules/lucide-static/LICENSE'), join(output, 'lucide-license.txt'))
 mkdirSync(join(output, 'fonts'))
 for (const family of ['geist', 'geist-mono']) {

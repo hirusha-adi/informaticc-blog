@@ -137,8 +137,13 @@ kbd svg { width: 12px; height: 12px; }
 }
 .bar, .wordmark, .bar nav, .tools, .site-footer .wrap, .site-footer nav, .social { display: flex; align-items: center; }
 .bar { height: calc(var(--header-height) - 1px); gap: clamp(24px, 3.4vw, 54px); }
-.wordmark { gap: 9px; font-size: 1.3125rem; font-weight: 675; letter-spacing: -.055em; }
-.wordmark svg { width: 24px; height: 24px; stroke-width: 2.3; }
+.wordmark img { width: clamp(138px, 16vw, 168px); height: auto; }
+:root[data-theme=light] .wordmark {
+  background: #0a0a0a;
+  border-radius: var(--radius-md);
+  padding: 7px 10px;
+  margin-inline: -10px;
+}
 .bar nav { gap: 3px; color: var(--muted-foreground); }
 .bar nav .btn { padding: 0 12px; height: 32px; }
 .tools { gap: 2px; margin-left: auto; }
@@ -391,8 +396,6 @@ dialog .results { max-height: 50dvh; }
 @media (max-width: 760px) {
   :root { --header-height: 56px; scrollbar-gutter: auto; }
   main.wrap { padding-block: 32px 52px; }
-  .wordmark { font-size: 1.25rem; }
-  .wordmark svg { width: 21px; height: 21px; }
   .tools .github, .tools .rss, .bar nav { display: none; }
   .tools .menu { display: inline-flex; }
   .bar:has(.menu[aria-expanded=true]) nav {
