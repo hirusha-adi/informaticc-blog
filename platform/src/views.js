@@ -22,7 +22,6 @@ function header(active) {
         <a href="/search" class="btn outline search-trigger" aria-label="Search posts" aria-keyshortcuts="/ Meta+k Control+k">
           ${icon('search')}<span>Search posts…</span><kbd>/</kbd>
         </a>
-        <a href="${repository}" aria-label="GitHub" title="GitHub" class="btn ghost icon-button github">${brand('github')}</a>
         <a href="/blog/rss.xml" aria-label="RSS feed" title="RSS feed" class="btn ghost icon-button rss">${icon('rss')}</a>
         <button type="button" class="btn ghost icon-button theme" aria-label="Toggle color theme" title="Toggle color theme">
           ${icon('sun')}${icon('moon')}

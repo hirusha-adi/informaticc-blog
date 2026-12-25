@@ -396,7 +396,7 @@ dialog .results { max-height: 50dvh; }
 @media (max-width: 760px) {
   :root { --header-height: 56px; scrollbar-gutter: auto; }
   main.wrap { padding-block: 32px 52px; }
-  .tools .github, .tools .rss, .bar nav { display: none; }
+  .tools .rss, .bar nav { display: none; }
   .tools .menu { display: inline-flex; }
   .bar:has(.menu[aria-expanded=true]) nav {
     display: grid;
