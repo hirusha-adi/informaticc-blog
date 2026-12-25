@@ -2,6 +2,7 @@
 title: How to Disable Aero Shake in Windows 10 (Because It's Annoying)
 authors: [hirusha]
 tags: [windows, customization, tutorial]
+featured: false
 ---
 
 If you've ever dragged a window quickly on Windows 10 and suddenly found all your other windows minimized, congratulations—you've just encountered Aero Shake.

@@ -45,31 +45,31 @@ You will get this error after you boot from the pendrive after selecting it from
 
 </details>
 
-![alt text](image.png)
+![alt text|50%](image.png)
 
 Click on the start button to flash the image make your pendrive bootable.
 
 After you see "READY" in the progress bar, you are good to go. 
 
-![alt text](image-1.png)
+![alt text|50%](image-1.png)
 
 ### Installing Windows
 
 Remove the pendrive and plug it in to the system that we are going to install the new operating system to. (yes, those are scratches on the laptop chasis caused by myself trying to service it one every year)
 
-![alt text](<WhatsApp Image 2024-04-05 at 00.40.19_d8922199.jpg>)
+![alt text|75%](<WhatsApp Image 2024-04-05 at 00.40.19_d8922199.jpg>)
 
 Turn on the device.
 
-![alt text](<WhatsApp Image 2024-04-05 at 08.06.05_194af1a7.jpg>)
+![alt text|75%](<WhatsApp Image 2024-04-05 at 08.06.05_194af1a7.jpg>)
   
 Go to the Boot Menu / Boot Options Menu, select the pendrive to boot with and hit enter. 
 
-![alt text](<WhatsApp Image 2024-04-05 at 08.38.44_da676c76.jpg>)
+![alt text|75%](<WhatsApp Image 2024-04-05 at 08.38.44_da676c76.jpg>)
 
 Your computer will now boot from the bootable pendrive.
 
-![alt text](image-7.png)
+![alt text|75%](image-7.png)
 
 Choose your language and the keyboard layout and press "Next".
 
@@ -257,7 +257,7 @@ Before getting started, create a new restore point just to be safe.
 
 ![alt text](image-41.png)
 
-![alt text](image-42.png)
+![alt text|58%](image-42.png)
 
 Then, right click on the update file (with the `.msu` extension) and run it as Administrator.
 
@@ -267,7 +267,7 @@ Then, right click on the update file (with the `.msu` extension) and run it as A
 
 ![alt text](image-45.png)
 
-![alt text](image-46.png)
+![alt text|100%](image-46.png)
 
 Since there are no more upcoming updates, i think wufuc might not be necessary. 
 
@@ -277,11 +277,11 @@ Since there are no more upcoming updates, i think wufuc might not be necessary.
 
 Internet Explorer is USELESS garbage. So, i will disable it.
 
-![alt text](image-47.png)
+![alt text|65%](image-47.png)
 
 Google Chrome nor Firefox supports Windows 7 anymore. The only proper option that we are left with is [Thorium](https://github.com/Alex313031/thorium-win7/releases). [Click here](https://github.com/Alex313031/thorium-win7/releases/latest) to download the latest version of Thorium. - Yes, it's the faster browser to ever exist so far.
 
-![alt text](image-48.png)
+![alt text|78%](image-48.png)
 
 Give the installer a couple of seconds and it will be installed. (I wasn't connected to the internet while i was installing this)
 

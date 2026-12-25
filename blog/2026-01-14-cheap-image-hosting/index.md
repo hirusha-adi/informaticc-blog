@@ -2,35 +2,36 @@
 title: My journey self-hosting "Google Photos" for cheap.
 authors: [hirusha]
 tags: [self-hosting,linux,servers,docker,immich]
+featured: false
 ---
 
 So far, I have been copying all the images to one of my external hard disks from my phone on a weekly basis. I would have already wasted hours doing that. Also, if I accidentally delete an image (also from the Trash), it would be gone forever and I would not be able to back that image up. So, I wanted a one-way photos sync thing that checks and uploads images very regularly. Now that my requirement is clear, I went out to find a solution to this. In this article, I will talk about my journey in coming to the final solution.
 
 Note that this is **not** a step by step guide for setting up Immich.
 
-![alt text](image-13.png)
+![alt text|60%](image-13.png)
 
 <!--truncate-->
 
 I looked at good image servers that looked similiar to google photos and had the geolocation heatmap feature.
 
-![alt text](image-1.png)
+![alt text|59%](image-1.png)
 
 I found Ente Photos to be a good alternative, it's not self hostable but I find the pricing to be very reasonable - specially considering the fact that I wouldn't have to deal with the server stuff myself. I downloaded the android app, tested it out a little and it was very well built.
 
-![alt text](image-2.png)
+![alt text|68%](image-2.png)
 
 But I would love to have that extra amount of control I get when self hosting my own image server. I also love to set things like this up, I went out looking for more. I went through every solution mentioned in [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted?tab=readme-ov-file#photo-galleries). [Nextcloud Memories](https://memories.gallery/) looked appealing but I'm not a huge fan of Nextcloud and I've had bad experiences with their synchronization on mobile. [PhotoPrism](https://www.photoprism.app/) also looked appealing but it doesn't look similiar to google photos or anything I'm used to based on their [live demo](https://demo.photoprism.app/library/browse).
 
-![alt text](image-3.png)
+![alt text|85%](image-3.png)
 
 Finally, I found [Immich](https://immich.app/) ([Demo](https://demo.immich.app/auth/login)) to be almost identical if not better than google photos.
 
-![alt text](image-4.png)
+![alt text|85%](image-4.png)
 
 Now that I found a software, my very first idea was to self host it in my server. I currently have a VPS hosted from a german provider. It gives me a lot of CPU cores, RAM and 750+ GB of storage. However, it does not have enough storage for my needs and it costs ~18 AUD for 1 TB of storage to be attacthed.
 
-![alt text](image.png)
+![alt text|86%](image.png)
 
 This is not very affordabile to me right now. Therefore, I thought of hosting it my main computer that I almost never turn off. It runs arch btw.
 

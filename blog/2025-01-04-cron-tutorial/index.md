@@ -2,6 +2,7 @@
 title: Automating system tasks with Cron
 authors: [hirusha]
 tags: [sysadmin,cron,automation,linux,tutorial]
+featured: false
 ---
 
 This guide covers the basics of using Cron, a time-based job scheduler in Unix-like systems. You'll learn how to set up and manage cron jobs, understand cron syntax, and explore practical examples for automating system tasks efficiently.

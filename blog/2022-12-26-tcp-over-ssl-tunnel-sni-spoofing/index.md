@@ -2,6 +2,7 @@
 title: SNI Spoofing Analysis
 authors: [hirusha]
 tags: [python, network, hacking]
+draft: true
 ---
 
 In today’s internet, SNI (Server Name Indication) plays a critical role in making secure connections. However, the SNI field is sometimes used as a gatekeeper to restrict or manage content access. This blog post will walk through **what SNI spoofing is, why it works**, and demonstrate how to implement a basic SNI spoofing proxy in Python.

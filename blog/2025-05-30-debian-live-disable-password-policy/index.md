@@ -16,11 +16,11 @@ By default, Calamares configuration in Debian Live enforces some password polici
 
 If I try to use a short password like `123`, it says the password shouldn't be less than 6 characters in length.
 
-![alt text](image-1.png)
+![alt text|80%](image-1.png)
 
 And a password like `Debian@VM` fails the dictionary check.
 
-![alt text](image-2.png)
+![alt text|80%](image-2.png)
 
 Even `Debian@VM` is already too much for a password of a virtual machine that I only use for testing purposes.
 
@@ -42,7 +42,7 @@ sudo find /etc/calamares -name "*users.conf"
 
 In my live boot, the relevant configuration file is stored at `/etc/calamares/modules/users.conf`.
 
-![alt text](image-4.png)
+![alt text|85%](image-4.png)
 
 The next step is to open it with your preffered text editor.
 
@@ -81,7 +81,7 @@ Now, save the file, exit, and restart the Calamares installer.
 
 Try entering a simple password now and it should work without any restrictions.
 
-![alt text](image-7.png)
+![alt text|70%](image-7.png)
 
 ## Note!
 

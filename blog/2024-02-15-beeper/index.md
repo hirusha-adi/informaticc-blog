@@ -2,6 +2,7 @@
 title: Beeper - Sounds like a secuirty nightmare
 authors: [hirusha]
 tags: [security,privacy]
+featured: true
 ---
 
 An all-in-one messaging platform that's too good to be true!

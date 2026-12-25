@@ -6,7 +6,7 @@ tags: [arch,nvidia,troubleshooting]
 
 I just updated by Arch Linux installation after three days and it broke my graphics drivers. My graphics card is an Nvidia Quadro K1200, based on the Maxwell architecture. This article covers my approach to fixing it.
 
-![alt text](image-1.png)
+![alt text|57%](image-1.png)
 
 <!--truncate-->
 

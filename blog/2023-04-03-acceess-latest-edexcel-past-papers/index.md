@@ -1,5 +1,5 @@
 ---
-title: How to Access the Latest Edexcel Past Papers
+title: How to Access the Latest Pearson Edexcel Past Papers
 authors: [hirusha]
 tags: [study,edexcel,hacking,tutorials]
 ---

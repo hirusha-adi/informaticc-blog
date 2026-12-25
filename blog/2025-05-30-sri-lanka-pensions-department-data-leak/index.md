@@ -2,6 +2,7 @@
 title: Department of Pension - Sri Lanka, hacked? What's not being talked about.
 authors: [hirusha]
 tags: [news,data-breach,hacking,ransomware]
+draft: true
 ---
 
 ![alt text](image.png)

@@ -2,6 +2,7 @@
 title: Setting Up Wacom Tablets on Linux - A Complete Guide
 authors: [hirusha]
 tags: [linux,wacom,tutorials]
+featured: true
 ---
 
 This guide explains how to set up and configure Wacom tablets on Linux (tested with Pop!_OS with KDE), including verifying drivers, mapping tablets to monitors, troubleshooting common issues, and automating the setup process.

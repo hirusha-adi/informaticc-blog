@@ -6,7 +6,7 @@ tags: [customization,linux,tools,tutorial]
 
 ocs-url is an install helper program for items served on OpenCollaborationServices (OCS) that lets you easily install themes & plugins. This tool will download and extract them to the required directories automatically.
 
-![im1](install_themes_easily_ocs_url-im1.png)
+![im1|80%](install_themes_easily_ocs_url-im1.png)
 
 <!--truncate-->
 
@@ -52,14 +52,14 @@ I primarily use KDE as my Deskotp Environment in my main computer. For example, 
 
 Visit the store page of your required theme/plugin/extension, click on Install.
 
-![alt text](install_themes_easily_ocs_url-im2.png)
+![alt text|80%](install_themes_easily_ocs_url-im2.png)
 
 Your browser will request for permission for the store to open `ocs-url://` type of a URL. This URL is what the package we installed earlier is looking for. Click on 'Open ocs-url'.
 
-![alt text](install_themes_easily_ocs_url-im3.png)
+![alt text|57%](install_themes_easily_ocs_url-im3.png)
 
 Click on Install and this will download it, and extract it to the (default) required directory.
 
-![alt text](install_themes_easily_ocs_url-im4.png)
+![alt text|45%](install_themes_easily_ocs_url-im4.png)
 
 To verify the installation location, you can click on "Open" after it has been installed to check where the files are.  In this case, the files have been installed successfully to: `~/.themes/Windows7Kvantum/`. Just as we want it 

@@ -2,6 +2,7 @@
 title: Alleged Data Breach of Abans Group (Sri Lanka)
 authors: [hirusha]
 tags: [news,data-breach,hacking,]
+draft: true
 ---
 
 A threat actor on a popular dark web forum has leaked the personal data of approximately 110,000 users of the Abans Group in Sri Lanka. Abans PLC, also known as Abans Group, is a Sri Lankan public limited company and a diversified conglomerate engaged in ICT, retail, manufacturing, logistics, commercial real estate, and financial services.
