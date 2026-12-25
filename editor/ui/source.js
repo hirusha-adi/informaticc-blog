@@ -39,7 +39,10 @@ export function createSource(parent, { onChange, onPosition, onImage, onSave }) 
       }
     }),
   ]
-  const state = doc => EditorState.create({ doc, extensions })
+  function state(doc) {
+    const header = doc.match(/^---\n[\s\S]*?\n---[ \t]*\n\n?/)
+    return EditorState.create({ doc, extensions, selection: { anchor: header?.[0].length || 0 } })
+  }
   const view = new EditorView({ parent, state: state('') })
 
   function replace(from, to, insert, start = insert.length, end = start) {
@@ -56,7 +59,8 @@ export function createSource(parent, { onChange, onPosition, onImage, onSave }) 
     const selected = doc.sliceString(from, to)
     if (action === 'undo' || action === 'redo' || action === 'find') {
       view.focus()
-      ;({ undo, redo, find: openSearchPanel })[action](view)
+      const run = { undo, redo, find: openSearchPanel }[action]
+      run(view)
     } else if (action === 'image') {
       onImage()
     } else if (['list', 'number', 'quote', 'heading'].includes(action)) {
@@ -92,7 +96,8 @@ export function createSource(parent, { onChange, onPosition, onImage, onSave }) 
     load(source) {
       view.setState(state(source))
       view.scrollDOM.scrollTop = 0
-      onPosition(1, 1)
+      const { doc, selection } = view.state
+      onPosition(doc.lineAt(selection.main.head).number, 1)
     },
     text: () => view.state.doc.toString(),
     replaceHeader(length, header) { replace(0, length, header) },

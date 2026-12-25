@@ -62,7 +62,7 @@
         <button data-cmd="strike" title="Strikethrough"><i data-lucide="strikethrough"></i></button>
         <span></span>
         <button data-cmd="link" title="Link (Ctrl or Cmd + K)"><i data-lucide="link-2"></i></button>
-        <button data-cmd="image" title="Insert image"><i data-lucide="image-plus"></i></button>
+        <button data-cmd="image" title="Insert or edit image"><i data-lucide="image-plus"></i></button>
         <button data-cmd="inline" title="Inline code"><i data-lucide="code"></i></button>
         <button data-cmd="block" title="Code block"><i data-lucide="square-code"></i></button>
         <span></span>
@@ -115,10 +115,27 @@
   <dialog id="image-dialog">
     <form id="images">
       <div class="between"><h2>Insert image</h2><button type="button" class="icon" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
-      <label class="upload"><input type="file" name="upload" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><i data-lucide="image-plus"></i><span>Choose an image</span></label>
-      <div id="image-list"></div>
+      <div id="choose-image">
+        <label class="upload"><input type="file" name="upload" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><i data-lucide="image-plus"></i><span>Choose an image</span></label>
+        <div id="image-list"></div>
+      </div>
+      <div id="image-sample" hidden><img alt=""></div>
       <label>Alt text<input name="alt" placeholder="Describe the image"></label>
-      <p id="image-info">Select an image from this post or choose a file to upload.</p>
+      <div class="between size-label">
+        <label for="width">Width</label>
+        <button type="button" id="natural"><i data-lucide="rotate-ccw"></i>Auto</button>
+      </div>
+      <div class="width-row">
+        <input type="range" min="1" max="100" value="100" aria-label="Percentage of content width" id="scale">
+        <input type="number" min="0.01" max="100" step="any" placeholder="Auto" id="width">
+        <select id="unit" aria-label="Width unit"><option>%</option><option>px</option></select>
+      </div>
+      <div id="align" role="group" aria-label="Image alignment">
+        <button type="button" data-align="left"><i data-lucide="align-left"></i>Left</button>
+        <button type="button" data-align="center"><i data-lucide="align-center"></i>Center</button>
+        <button type="button" data-align="right"><i data-lucide="align-right"></i>Right</button>
+      </div>
+      <p id="image-info"></p>
       <p role="alert"></p>
       <div class="form-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn green" id="insert" disabled>Insert image</button></div>
     </form>

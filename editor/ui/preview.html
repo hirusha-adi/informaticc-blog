@@ -13,6 +13,18 @@
     .article-head h1 { font-size: clamp(1.35rem, 4.2vw, 1.6rem); }
     .article-head .byline { padding: 0; }
     .prose a, .prose .full-size { cursor: default; }
+    .prose .editable { cursor: pointer; }
+    .prose .editable:is(.resizing,:focus-visible) { outline: 2px solid var(--brand); outline-offset: 1px; }
+    #resize-image {
+      position: absolute; z-index: 1; width: 16px; height: 16px; transform: translate(-50%, -50%);
+      border: 2px solid var(--card); border-radius: 5px; background: var(--brand); box-shadow: 0 1px 3px #0004;
+      touch-action: none; cursor: ew-resize;
+    }
+    #resize-image[data-value]::before {
+      content: attr(data-value); position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
+      color: var(--card); background: var(--foreground); border-radius: 6px; font-size: 12px; padding: 2px 6px;
+      pointer-events: none;
+    }
     .prose iframe { display: none; }
     .placeholder { color: var(--muted-foreground); font-size: .875rem; }
   </style>

@@ -191,6 +191,24 @@ dialog [role=alert]:empty { display: none; }
 #image-list button { padding: 2px; border: 2px solid transparent; border-radius: 8px; }
 #image-list button:is(:hover,[aria-pressed=true]) { border-color: var(--brand); }
 #image-list img { display: block; border-radius: 4px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+#image-sample { display: grid; grid-template-columns: minmax(0, 1fr); align-items: safe center; margin-top: 12px; height: min(22vh, 180px); overflow: auto; border-radius: 7px; background: var(--panel); border: 1px solid var(--border); scrollbar-width: thin; }
+#image-sample img { display: block; margin-inline: auto; max-width: 100%; }
+#image-sample img[data-align=left] { margin-left: 0; }
+#image-sample img[data-align=right] { margin-right: 0; }
+.size-label { margin-top: 14px; }
+.size-label label { margin: 0; }
+#natural { display: flex; gap: 5px; align-items: center; font-size: 12px; color: var(--muted-foreground); }
+#natural:hover { color: var(--brand); }
+#natural svg { width: 13px; height: 13px; }
+.width-row { display: flex; align-items: center; gap: 8px; }
+.width-row :is(input, select) { font-size: 13px; width: 66px; padding: 6px; }
+#scale { flex: 1; min-width: 0; padding: 0; accent-color: var(--brand); cursor: pointer; }
+#align { margin-top: 16px; display: flex; padding: 3px; border-radius: 8px; background: var(--muted); }
+#align button { flex: 1; display: flex; justify-content: center; align-items: center; height: 32px; gap: 6px; border-radius: 6px; color: var(--muted-foreground); font-size: 13px; font-weight: 500; }
+#align svg { width: 15px; height: 15px; }
+#align button:hover { color: var(--foreground); }
+#align [aria-pressed=true] { background: var(--canvas); color: var(--foreground); box-shadow: 0 1px 3px #0002; }
+#image-info { overflow-wrap: anywhere; }
 @media (max-width: 1050px) {
   #library { width: min(320px, 87vw); position: fixed; z-index: 12; inset: 0 auto 0 0; }
   .library-open #shade { display: block; position: fixed; inset: 0; z-index: 11; background: #0007; }

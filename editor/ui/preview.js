@@ -1,6 +1,6 @@
 const dates = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 
-export function createPreview(frame, request, warn) {
+export function createPreview(frame, request, warn, bindImages) {
   // The frame has the blog's typography but cannot execute post scripts.
   const ready = frame.contentDocument?.querySelector('.prose') ? Promise.resolve() :
     new Promise(resolve => frame.addEventListener('load', resolve, { once: true }))
@@ -23,6 +23,7 @@ export function createPreview(frame, request, warn) {
     frame.contentWindow.scrollTo(0, 0)
     const prose = frame.contentDocument.querySelector('.prose')
     if (prose) prose.replaceChildren()
+    frame.contentDocument.querySelector('body > #resize-image')?.remove()
   }
 
   function render(post, source, fields, error, minutes) {
@@ -59,6 +60,7 @@ export function createPreview(frame, request, warn) {
         const prose = doc.querySelector('.prose')
         const y = frame.contentWindow.scrollY
         prose.replaceChildren(fragment.content)
+        bindImages(prose, source)
         if (!prose.childElementCount) {
           const placeholder = doc.createElement('p')
           placeholder.className = 'placeholder'

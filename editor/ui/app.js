@@ -2,24 +2,24 @@ import {
   createIcons, Plus, Search, PanelLeft, FileText, ChevronRight, Sun, Moon, ExternalLink,
   SlidersHorizontal, Save, CircleAlert, X, Undo2, Redo2, Heading2, Bold, Italic, Strikethrough,
   Link2, ImagePlus, Code, SquareCode, TextQuote, List, ListOrdered, Pencil, Columns2,
-  Eye, RefreshCw, ArrowUpRight,
+  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw,
 } from 'lucide'
 import { createSource } from './source.js'
 import { changeFields, formFields, readFields, starter } from './metadata.js'
+import { setupImages } from './images.js'
 import { createPreview } from './preview.js'
 
 createIcons({ icons: {
   Plus, Search, PanelLeft, FileText, ChevronRight, Sun, Moon, ExternalLink,
   SlidersHorizontal, Save, CircleAlert, X, Undo2, Redo2, Heading2, Bold, Italic, Strikethrough,
   Link2, ImagePlus, Code, SquareCode, TextQuote, List, ListOrdered, Pencil, Columns2,
-  Eye, RefreshCw, ArrowUpRight,
+  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw,
 }, attrs: { 'aria-hidden': 'true' } })
 
 const $ = selector => document.querySelector(selector)
 const root = document.documentElement
 const mobile = matchMedia('(max-width: 800px)')
 const narrow = matchMedia('(max-width: 1050px)')
-const preview = createPreview($('#preview'), request, warn)
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 let posts = []
 let post
@@ -31,9 +31,12 @@ let saved = ''
 let preferredMode = localStorage.editorMode || 'split'
 
 const source = createSource($('#source'), {
-  onChange: update, onImage: showImages, onSave: save,
+  onChange: update, onImage: () => images.open(), onSave: save,
   onPosition(line, column) { $('#position').textContent = `Ln ${line}, Col ${column}` },
 })
+
+const images = setupImages({ source, current: () => post, request, handleForm, showDialog })
+const preview = createPreview($('#preview'), request, warn, images.bindPreview)
 
 async function request(url, method = 'GET', data) {
   const file = data instanceof File
@@ -282,11 +285,11 @@ window.addEventListener('beforeunload', event => {
   }
 })
 document.addEventListener('keydown', event => {
-  if ($('dialog[open]')) return
+  if (event.defaultPrevented || $('dialog[open]')) return
   if (event.key === 'Escape' && narrow.matches) library(false)
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
     event.preventDefault()
-    if (!event.defaultPrevented || !saving) save()
+    save()
   }
 })
 
@@ -356,65 +359,6 @@ handleForm('#metadata', data => {
   const next = changeFields(parsed, before, data)
   if (next !== parsed.header) source.replaceHeader(parsed.header.length, next)
 })
-
-let imageName, upload
-function selectImage(name, file) {
-  imageName = name
-  upload = file
-  $('#insert').disabled = !name
-  $('#insert').textContent = file ? 'Upload and insert' : 'Insert image'
-  $('.upload span').textContent = file ? name : 'Choose an image'
-  $('#image-info').textContent = file ? 'Uploading writes a new image to this post folder. Save the post to keep the Markdown link.'
-    : name || 'Select an image from this post or choose a file to upload.'
-  for (const button of document.querySelectorAll('#image-list button')) {
-    button.setAttribute('aria-pressed', !file && name === button.title)
-  }
-}
-async function showImages(file) {
-  $('#images').reset()
-  $('#image-list').replaceChildren()
-  selectImage(file?.name, file)
-  showDialog('#image-dialog')
-  try {
-    const names = await request('/api/posts/' + post.id + '/images')
-    for (const name of names) {
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.title = name
-      button.onclick = () => selectImage(name)
-      const image = new Image()
-      image.alt = name
-      image.loading = 'lazy'
-      image.src = '/media/' + post.id + '/' + encodeURIComponent(name)
-      button.append(image)
-      $('#image-list').append(button)
-    }
-  } catch (error) {
-    $('#images [role=alert]').textContent = error.message
-  }
-}
-$('#images').elements.upload.onchange = event => {
-  const file = event.target.files[0]
-  if (file) selectImage(file.name, file)
-}
-handleForm('#images', async data => {
-  if (upload) {
-    const url = '/api/posts/' + post.id + '/images?name=' + encodeURIComponent(upload.name)
-    imageName = (await request(url, 'POST', upload)).name
-  }
-  const alt = data.alt.replace(/[\\[\]]/g, '\\$&')
-  source.insert('![' + alt + '](' + encodeURIComponent(imageName).replaceAll('(', '%28').replaceAll(')', '%29') + ')')
-  requestAnimationFrame(() => source.view.focus())
-})
-for (const type of ['paste', 'drop']) {
-  $('#source').addEventListener(type, event => {
-    const file = (event.clipboardData || event.dataTransfer)?.files[0]
-    if (!post || !file?.type.startsWith('image/')) return
-    event.preventDefault()
-    event.stopPropagation()
-    showImages(file)
-  }, true)
-}
 
 try {
   posts = await request('/api/posts')
