@@ -220,7 +220,6 @@ main {
 .years span { font-size: .75rem; font-weight: 400; }
 .foot-links, .copyright { margin-top: auto; font-size: .75rem; color: var(--muted-foreground); }
 .foot-links { gap: 16px; padding: 16px var(--inset); }
-.foot-links svg { width: 12px; height: 12px; vertical-align: -2px; }
 .foot-links a:hover, .context a:hover span, .mini-profile:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .context > :not(.copyright), .mini-profile { border-bottom: 1px solid var(--border); padding: 20px 0 20px 20px; }
 .mini-profile { gap: 11px; font-size: .9375rem; line-height: 1.35; font-weight: 550; }

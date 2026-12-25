@@ -89,8 +89,7 @@ export function sidebar({ posts, allTags }, url, active) {
 }
 
 export function footLinks() {
-  return `<nav class="foot-links" aria-label="More links"><a href="/legal">Legal</a><a href="/blog/rss.xml">RSS</a>
-    <a href="https://github.com/hirusha-adi/informaticc-blog">GitHub ${icon('arrow-up-right')}</a></nav>`
+  return `<nav class="foot-links" aria-label="More links"><a href="/legal">Legal</a><a href="/blog/rss.xml">RSS</a></nav>`
 }
 
 export function authorLink() {
@@ -107,7 +106,6 @@ function follow() {
       <a href="mailto:${escape(email)}" title="Email" aria-label="Email">${icon('mail')}</a>
       <a href="https://www.linkedin.com/in/${socials.linkedin}/" title="LinkedIn" aria-label="LinkedIn">${brand('linkedin')}</a>
       <a href="https://github.com/${socials.github}" title="GitHub" aria-label="GitHub">${brand('github')}</a>
-      <a href="/blog/rss.xml" title="RSS feed" aria-label="RSS feed">${icon('rss')}</a>
     </div>`
 }
 
