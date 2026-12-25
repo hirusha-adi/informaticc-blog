@@ -13,6 +13,36 @@ npm --prefix platform run dev
 
 Open [localhost:3000](http://localhost:3000). The dev server watches the blog, templates, styles, scripts and static pages. Saving changes rebuilds the site and reloads the browser. Stop it with Ctrl+C. To use a different port, append `-- --port 4000` to the dev command.
 
+## Edit posts locally
+
+Install the platform dependencies once with `npm --prefix platform ci` as above. The editor shares the blog's Markdown renderer, fonts and styles. From the repository root, run
+
+```sh
+npm --prefix editor ci
+npm --prefix editor run dev
+```
+
+Open [localhost:3001](http://localhost:3001). The editor listens on the local machine only. Its preview works independently. Run the blog dev server in another terminal if you want to follow **View blog** or open a published post on port 3000.
+
+- Search existing posts by title, slug or tag. Choose **Write**, **Split** or **Preview**. Drag the divider to resize the panes.
+- **New post** creates a dated folder and a draft in `blog/`. **Details** edits the title, tags, authors, date and draft status. Choose **Published** to include the post in the next site build after saving.
+- Use **Save** or Ctrl+S (Cmd+S on macOS) to write the Markdown or MDX file. Edits stay in the browser until saved. The editor warns before discarding changes and refuses to overwrite a newer version on disk. It never commits or pushes your posts.
+- Insert a local image with the toolbar, paste it or drop it into the source pane. **Upload and insert** writes the image immediately to that post's folder and adds its Markdown link to the editor. Save the post to keep the link.
+- The preview disables scripts and interactive embeds. Check those on the blog itself.
+
+### Image size and alignment
+
+Click an image in the editor preview or place the cursor in its Markdown and use the image button. Set the width in percent or pixels and choose left, center or right. You can also drag the green corner handle in the preview. **Auto** restores the original size. All images default to centered and fit within the content column, even on mobile.
+
+```markdown
+![Original size, centered](image.png)
+![Half the column width, centered|50%](image.png)
+![Right aligned|60%|right](image.png)
+![Left aligned at 320 pixels|320|left](image.png)
+```
+
+The size and alignment stay out of the alt text. The blog's image viewer opens the original file.
+
 ## Write a post
 
 Create a folder named `blog/YYYY-MM-DD-my-post/` and add an `index.md` file with YAML front matter.
@@ -69,6 +99,6 @@ npm --prefix platform test
 npm --prefix platform run preview
 ```
 
-The test command builds the production site and checks the published posts, links, local images, feeds, search index and Markdown rendering. Use `npm --prefix platform run build` for the build alone. Preview serves the output at [localhost:3000](http://localhost:3000) by default.
+The platform test command builds the production site and checks the published posts, links, local images, feeds, search index and Markdown rendering. Run `npm --prefix editor test` separately to check the editor using temporary posts. Use `npm --prefix platform run build` for the build alone. Preview serves the output at [localhost:3000](http://localhost:3000) by default.
 
 The GitHub Pages workflow builds and tests on pushes to `main` and publishes only `platform/build/`. Local development uses a separate `platform/.dev/` directory.
