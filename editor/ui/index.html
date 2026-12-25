@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="split">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor · informati.cc</title>
+  <link rel="icon" href="/img/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside id="library" aria-label="Posts">
+    <div class="logo-bar">
+      <span class="wordmark"><img src="/img/logo.png" alt="informati.cc"></span>
+      <span>Editor</span>
+      <button class="icon" data-library title="Close sidebar" aria-label="Close sidebar"><i data-lucide="panel-left"></i></button>
+    </div>
+    <div class="library-controls">
+      <div class="between">
+        <h1>Posts <span id="count"></span></h1>
+        <button id="new" class="btn outline"><i data-lucide="plus"></i> New post</button>
+      </div>
+      <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search posts…" aria-label="Search posts"></label>
+      <nav id="filters" aria-label="Filter posts">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="published">Published</button>
+        <button data-filter="draft">Drafts</button>
+      </nav>
+    </div>
+    <div id="posts" tabindex="-1"></div>
+    <a class="profile-link" target="_blank" rel="noopener" href="http://localhost:3000/">
+      <img class="avatar" src="/img/hirusha.jpg" width="30" height="30" alt="">
+      <span>View blog<small>localhost:3000</small></span><i data-lucide="arrow-up-right"></i>
+    </a>
+  </aside>
+  <button id="shade" data-library aria-label="Close sidebar" tabindex="-1"></button>
+  <div id="workspace">
+    <header class="top">
+      <button class="icon" id="show-library" data-library aria-label="Show posts" title="Show posts"><i data-lucide="panel-left"></i></button>
+      <div class="path"><i data-lucide="file-text"></i><strong id="slug">Editor</strong><i data-lucide="chevron-right"></i><span id="filename"></span></div>
+      <span id="status" hidden></span>
+      <div class="actions">
+        <button class="icon" id="theme" title="Toggle theme" aria-label="Toggle theme"><i data-lucide="sun"></i><i data-lucide="moon"></i></button>
+        <a class="icon" id="open-post" target="_blank" rel="noopener" title="View post on localhost:3000" aria-label="View post on local blog" hidden><i data-lucide="external-link"></i></a>
+        <button class="btn outline" id="details" aria-label="Post details" title="Post details" disabled><i data-lucide="sliders-horizontal"></i><span>Details</span></button>
+        <button class="btn green" id="save" title="Save to disk (Ctrl or Cmd + S)" disabled><i data-lucide="save"></i>Save</button>
+      </div>
+    </header>
+    <div id="notice" role="alert" hidden><i data-lucide="circle-alert"></i><span></span>
+      <button id="reload" class="btn outline" hidden>Reload from disk</button>
+      <button class="icon" id="dismiss" aria-label="Dismiss"><i data-lucide="x"></i></button>
+    </div>
+    <div class="tools-row">
+      <div id="format" role="group" aria-label="Markdown formatting">
+        <button data-cmd="undo" title="Undo"><i data-lucide="undo-2"></i></button>
+        <button data-cmd="redo" title="Redo"><i data-lucide="redo-2"></i></button>
+        <span></span>
+        <button data-cmd="heading" title="Heading"><i data-lucide="heading-2"></i></button>
+        <button data-cmd="bold" title="Bold (Ctrl or Cmd + B)"><i data-lucide="bold"></i></button>
+        <button data-cmd="italic" title="Italic (Ctrl or Cmd + I)"><i data-lucide="italic"></i></button>
+        <button data-cmd="strike" title="Strikethrough"><i data-lucide="strikethrough"></i></button>
+        <span></span>
+        <button data-cmd="link" title="Link (Ctrl or Cmd + K)"><i data-lucide="link-2"></i></button>
+        <button data-cmd="image" title="Insert image"><i data-lucide="image-plus"></i></button>
+        <button data-cmd="inline" title="Inline code"><i data-lucide="code"></i></button>
+        <button data-cmd="block" title="Code block"><i data-lucide="square-code"></i></button>
+        <span></span>
+        <button data-cmd="quote" title="Blockquote"><i data-lucide="text-quote"></i></button>
+        <button data-cmd="list" title="Bullet list"><i data-lucide="list"></i></button>
+        <button data-cmd="number" title="Numbered list"><i data-lucide="list-ordered"></i></button>
+        <button data-cmd="find" title="Find and replace"><i data-lucide="search"></i></button>
+      </div>
+      <div id="modes" role="group" aria-label="Editor view">
+        <button data-mode="write" title="Write"><i data-lucide="pencil"></i><span>Write</span></button>
+        <button data-mode="split" title="Split view"><i data-lucide="columns-2"></i><span>Split</span></button>
+        <button data-mode="preview" title="Preview"><i data-lucide="eye"></i><span>Preview</span></button>
+      </div>
+    </div>
+    <main>
+      <div id="source"></div>
+      <div id="divider" title="Resize panes" role="separator" aria-label="Resize panes" aria-orientation="vertical" tabindex="0"></div>
+      <iframe id="preview" title="Post preview" sandbox="allow-same-origin" src="/preview.html"></iframe>
+    </main>
+    <footer>
+      <div><span id="state" role="status"></span><button id="refresh" class="icon" title="Reload post from disk" aria-label="Reload post"><i data-lucide="refresh-cw"></i></button></div>
+      <div><span id="position"></span><span id="words"></span><span id="minutes"></span></div>
+    </footer>
+  </div>
+
+  <dialog id="new-dialog">
+    <form id="create">
+      <div class="between"><h2>New post</h2><button type="button" class="icon" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+      <label>Title<input name="title" required autofocus placeholder="Post title"></label>
+      <label>Slug<input name="slug" placeholder="post-title" required maxlength="237" pattern="[a-z0-9]+(-[a-z0-9]+)*" title="Lowercase letters, digits and single hyphens"></label>
+      <label>Post date<input type="date" name="date" required></label>
+      <p>Creates a Markdown draft in <code>blog/</code>. The date and slug set its permanent URL.</p>
+      <p role="alert"></p>
+      <div class="form-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn green">Create draft</button></div>
+    </form>
+  </dialog>
+  <dialog id="details-dialog">
+    <form id="metadata">
+      <div class="between"><h2>Post details</h2><button type="button" class="icon" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+      <label>Title<input name="title" required autofocus></label>
+      <label>Tags<input name="tags" placeholder="linux, tutorial"></label>
+      <label>Authors<input name="authors" placeholder="hirusha"></label>
+      <label>Post date<input type="date" name="date" required></label>
+      <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+      <p>Use commas to separate tags and authors. The post date won’t change the URL. Save to write changes to disk.</p>
+      <p role="alert"></p>
+      <div class="form-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn green">Apply changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="image-dialog">
+    <form id="images">
+      <div class="between"><h2>Insert image</h2><button type="button" class="icon" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+      <label class="upload"><input type="file" name="upload" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><i data-lucide="image-plus"></i><span>Choose an image</span></label>
+      <div id="image-list"></div>
+      <label>Alt text<input name="alt" placeholder="Describe the image"></label>
+      <p id="image-info">Select an image from this post or choose a file to upload.</p>
+      <p role="alert"></p>
+      <div class="form-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn green" id="insert" disabled>Insert image</button></div>
+    </form>
+  </dialog>
+  <dialog id="leave-dialog">
+    <form method="dialog">
+      <h2>Unsaved changes</h2>
+      <p>Save your changes to this post before leaving?</p>
+      <div class="form-actions">
+        <button value="cancel" class="btn outline" autofocus>Cancel</button>
+        <button value="discard" class="btn ghost">Discard</button>
+        <button value="save" class="btn green">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Post preview</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/prose.css">
+  <style>
+    :root { scrollbar-width: thin; scrollbar-color: var(--input) transparent; }
+    body { background: var(--card); display: block; }
+    article { max-width: 760px; padding: 30px clamp(22px, 5vw, 42px) 100px; margin-inline: auto; }
+    .article-head { margin-bottom: 22px; }
+    .article-head h1 { font-size: clamp(1.35rem, 4.2vw, 1.6rem); }
+    .article-head .byline { padding: 0; }
+    .prose a, .prose .full-size { cursor: default; }
+    .prose iframe { display: none; }
+    .placeholder { color: var(--muted-foreground); font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header class="article-head" hidden><h1></h1><div class="byline"></div></header>
+    <div class="prose"></div>
+  </article>
+</body>
+</html>
