@@ -6,6 +6,7 @@ Each photographer’s name links to the original photo. The blog serves local
 
 | Preview | Photographer and source | Published |
 | --- | --- | --- |
+| [`telediltonics-vibrator-exploration.jpg`](public/img/covers/telediltonics-vibrator-exploration.jpg) | [Behnam Norouzi](https://unsplash.com/photos/a-cell-phone-on-a-bed-X3P5wyq8nKo) | 2022 |
 | [`vmware-on-arch.jpg`](public/img/covers/vmware-on-arch.jpg) | [Jack B](https://unsplash.com/photos/black-flat-screen-computer-monitor-on-black-wooden-desk-AJa-kLSN5Uc) | 2020 |
 | [`cheap-image-hosting.jpg`](public/img/covers/cheap-image-hosting.jpg) | [Luke Witter](https://unsplash.com/photos/a-polaroid-camera-sitting-on-top-of-a-pile-of-polaroid-pictures-a6xtGaKvMQE) | 2021 |
 | [`arch-nvidia-support-lost.jpg`](public/img/covers/arch-nvidia-support-lost.jpg) | [Christian Wiediger](https://unsplash.com/photos/a-close-up-of-a-graphics-card-on-a-table-TErYPw4o1KM) | 2019 |
