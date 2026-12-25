@@ -26,6 +26,7 @@
         <button data-filter="all" aria-pressed="true">All</button>
         <button data-filter="published">Published</button>
         <button data-filter="draft">Drafts</button>
+        <button data-filter="featured">Featured</button>
       </nav>
     </div>
     <div id="posts" tabindex="-1"></div>
@@ -39,7 +40,16 @@
     <header class="top">
       <button class="icon" id="show-library" data-library aria-label="Show posts" title="Show posts"><i data-lucide="panel-left"></i></button>
       <div class="path"><i data-lucide="file-text"></i><strong id="slug">Editor</strong><i data-lucide="chevron-right"></i><span id="filename"></span></div>
-      <span id="status" hidden></span>
+      <div class="publication">
+        <label id="status" hidden>
+          <span></span><i data-lucide="chevron-down"></i>
+          <select id="visibility" aria-label="Publication status" disabled>
+            <option value="draft">Move to draft (hide)</option>
+            <option value="published">Publish</option>
+          </select>
+        </label>
+        <button id="feature" aria-pressed="false" disabled><i data-lucide="zap"></i><span>Feature</span></button>
+      </div>
       <div class="actions">
         <button class="icon" id="theme" title="Toggle theme" aria-label="Toggle theme"><i data-lucide="sun"></i><i data-lucide="moon"></i></button>
         <a class="icon" id="open-post" target="_blank" rel="noopener" title="View post on localhost:3000" aria-label="View post on local blog" hidden><i data-lucide="external-link"></i></a>
@@ -106,8 +116,9 @@
       <label>Tags<input name="tags" placeholder="linux, tutorial"></label>
       <label>Authors<input name="authors" placeholder="hirusha"></label>
       <label>Post date<input type="date" name="date" required></label>
-      <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
-      <p>Use commas to separate tags and authors. The post date won’t change the URL. Save to write changes to disk.</p>
+      <label>Status<select name="status"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select></label>
+      <label class="featured-field"><input type="checkbox" name="featured" value="true">Feature this post</label>
+      <p>Drafts stay hidden even when featured. Save to apply these settings to the local blog.</p>
       <p role="alert"></p>
       <div class="form-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn green">Apply changes</button></div>
     </form>

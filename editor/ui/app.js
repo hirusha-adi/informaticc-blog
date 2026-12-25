@@ -2,10 +2,10 @@ import {
   createIcons, Plus, Search, PanelLeft, FileText, ChevronRight, Sun, Moon, ExternalLink,
   SlidersHorizontal, Save, CircleAlert, X, Undo2, Redo2, Heading2, Bold, Italic, Strikethrough,
   Link2, ImagePlus, Code, SquareCode, TextQuote, List, ListOrdered, Pencil, Columns2,
-  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw,
+  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw, ChevronDown, Zap,
 } from 'lucide'
 import { createSource } from './source.js'
-import { changeFields, formFields, readFields, starter } from './metadata.js'
+import { changeFields, formFields, publishingFields, readFields, starter } from './metadata.js'
 import { setupImages } from './images.js'
 import { createPreview } from './preview.js'
 
@@ -13,7 +13,7 @@ createIcons({ icons: {
   Plus, Search, PanelLeft, FileText, ChevronRight, Sun, Moon, ExternalLink,
   SlidersHorizontal, Save, CircleAlert, X, Undo2, Redo2, Heading2, Bold, Italic, Strikethrough,
   Link2, ImagePlus, Code, SquareCode, TextQuote, List, ListOrdered, Pencil, Columns2,
-  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw,
+  Eye, RefreshCw, ArrowUpRight, AlignLeft, AlignCenter, AlignRight, RotateCcw, ChevronDown, Zap,
 }, attrs: { 'aria-hidden': 'true' } })
 
 const $ = selector => document.querySelector(selector)
@@ -125,8 +125,10 @@ function unpublished(item) {
 function list() {
   const query = $('#query').value.trim().toLowerCase()
   const shown = posts.filter(p => {
-    const match = filter === 'all' || (filter === 'draft') === unpublished(p)
-    return match && [p.title, p.slug, ...p.tags].some(value => value.toLowerCase().includes(query))
+    if (filter === 'draft' && !unpublished(p)) return false
+    if (filter === 'published' && unpublished(p)) return false
+    if (filter === 'featured' && (!p.featured || unpublished(p))) return false
+    return [p.title, p.slug, ...p.tags].some(value => value.toLowerCase().includes(query))
   })
   $('#count').textContent = shown.length
   $('#posts').replaceChildren(...shown.map(item => {
@@ -152,6 +154,11 @@ function list() {
       const label = document.createElement('b')
       label.textContent = item.hidden ? 'Hidden' : item.invalid ? 'Invalid' : 'Draft'
       date.append(label)
+    } else if (item.featured) {
+      const label = document.createElement('b')
+      label.className = 'featured'
+      label.append($('#feature svg').cloneNode(true), 'Featured')
+      date.append(label)
     }
     button.onclick = () => open(item.id)
     return button
@@ -173,26 +180,58 @@ for (const button of document.querySelectorAll('#filters button')) {
 }
 
 function saveState() {
-  $('#state').textContent = saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'Saved locally'
+  let message = 'Unsaved changes'
+  if (post && !$('#visibility').disabled) {
+    const draft = $('#visibility').value === 'draft'
+    if (draft !== unpublished(post)) message = draft ? 'Save to hide post' : 'Save to publish'
+    else if ($('#feature').getAttribute('aria-pressed') !== String(post.featured)) message = 'Save to update featured status'
+  }
+  $('#state').textContent = saving ? 'Saving…' : dirty ? message : 'Saved locally'
   $('#state').classList.toggle('dirty', dirty)
   $('#save').disabled = !post || saving || !dirty
   $('#refresh').disabled = saving
 }
 
+function publication(fields) {
+  const { status, featured } = publishingFields(fields || {}, post)
+  const archived = post.id.startsWith('hidden-')
+  const live = fields && status === 'published'
+  $('#status').hidden = false
+  $('#status span').textContent = !fields ? 'Invalid YAML' : archived ? 'Hidden' : live ? 'Published' : 'Draft'
+  $('#status').classList.toggle('live', !!live)
+  $('#visibility').disabled = !fields || archived
+  $('#visibility').value = status
+  $('#feature').disabled = !fields
+  $('#feature').setAttribute('aria-pressed', featured)
+  $('#feature span').textContent = featured ? 'Featured' : 'Feature'
+  $('#feature').title = featured ? 'Remove from featured' : 'Feature this post'
+  $('#feature').setAttribute('aria-label', $('#feature').title)
+}
+
+function changePublication(patch) {
+  try {
+    const parsed = readFields(source.text())
+    const current = publishingFields(parsed.fields, post)
+    const next = changeFields(parsed, current, patch)
+    if (next !== parsed.header) source.replaceHeader(parsed.header.length, next)
+  } catch (error) {
+    warn(error.message)
+  }
+}
+$('#visibility').onchange = event => changePublication({ status: event.target.value })
+$('#feature').onclick = () => changePublication({ featured: $('#feature').getAttribute('aria-pressed') !== 'true' })
+
 function update(text) {
   if (!post) return
   dirty = saved !== text
-  saveState()
   let fields, error
   try {
     fields = readFields(text).fields
   } catch (e) {
     error = e.message
   }
-  const state = post.hidden || fields?.hidden ? 'Hidden' : fields?.draft ? 'Draft' : error ? 'Invalid YAML' : 'Published'
-  $('#status').hidden = false
-  $('#status').textContent = state
-  $('#status').classList.toggle('live', state === 'Published')
+  publication(fields)
+  saveState()
   const prose = text.replace(/^---\n[\s\S]*?\n---[ \t]*\n/, '')
   const count = prose.match(/\S+/g)?.length || 0
   const minutes = Math.max(1, Math.ceil(count / 220))
@@ -348,7 +387,12 @@ $('#details').onclick = () => {
   try {
     parsed = readFields(source.text())
     before = formFields(parsed, post)
-    for (const [key, value] of Object.entries(before)) $('#metadata').elements[key].value = value
+    const controls = $('#metadata').elements
+    for (const [key, value] of Object.entries(before)) {
+      if (controls[key].type === 'checkbox') controls[key].checked = value
+      else controls[key].value = value
+    }
+    controls.status.disabled = post.id.startsWith('hidden-')
     showDialog('#details-dialog')
   } catch (error) {
     warn(error.message)
@@ -356,7 +400,7 @@ $('#details').onclick = () => {
 }
 handleForm('#metadata', data => {
   if (!data.title.trim()) throw new Error('Enter a title.')
-  const next = changeFields(parsed, before, data)
+  const next = changeFields(parsed, before, { ...data, featured: data.featured === 'true' })
   if (next !== parsed.header) source.replaceHeader(parsed.header.length, next)
 })
 

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse, stringify } from 'yaml'
+import { isFeatured } from '../../platform/src/featured.js'
 
 export class HttpError extends Error {
   constructor(status, message) {
@@ -35,7 +36,7 @@ function metadata(source) {
       throw new HttpError(400, `${key} must be a list of names.`)
     }
   }
-  for (const key of ['draft', 'hidden']) {
+  for (const key of ['draft', 'hidden', 'featured']) {
     if (key in data && typeof data[key] !== 'boolean') throw new HttpError(400, `${key} must be true or false.`)
   }
   if ('date' in data && !validDate(data.date)) throw new HttpError(400, 'Use a valid YYYY-MM-DD date.')
@@ -77,7 +78,7 @@ export function createStore(root) {
     return {
       id, title: data.title ?? slug, slug, date: data.date ?? date, filename,
       tags: data.tags ?? [], authors: data.authors ?? [], draft: Boolean(data.draft),
-      hidden: Boolean(hidden || data.hidden), empty, invalid,
+      hidden: Boolean(hidden || data.hidden), featured: isFeatured(slug, data), empty, invalid,
       version: createHash('sha256').update(source).digest('hex'),
       url: `/blog/${date.replaceAll('-', '/')}/${slug}`,
       ...(includeSource && { source }),

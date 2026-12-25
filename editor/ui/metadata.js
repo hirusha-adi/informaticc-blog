@@ -1,4 +1,5 @@
 import { parseDocument, stringify } from 'yaml'
+import { isFeatured } from '../../platform/src/featured.js'
 
 const headerRE = /^---\n([\s\S]*?)\n---[ \t]*\n/
 const asList = text => text.split(',').map(item => item.trim()).filter(Boolean)
@@ -13,13 +14,20 @@ export function readFields(source) {
   return { header: match[0], fields, doc }
 }
 
+export function publishingFields(fields, post) {
+  return {
+    status: fields.draft || fields.hidden || post.id.startsWith('hidden-') ? 'draft' : 'published',
+    featured: isFeatured(post.slug, fields),
+  }
+}
+
 export function formFields({ fields }, post) {
   return {
     title: fields.title || '',
     tags: fields.tags?.join(', ') || '',
     authors: fields.authors?.join(', ') || '',
     date: fields.date || post.id.replace(/^hidden-/, '').slice(0, 10),
-    status: fields.draft ? 'draft' : 'published',
+    ...publishingFields(fields, post),
   }
 }
 
@@ -28,11 +36,18 @@ export function changeFields(parsed, before, next) {
   const { doc, header } = parsed
   const changes = []
   const additions = []
-  for (const key of Object.keys(before)) {
-    if (before[key] === next[key]) continue
-    const name = key === 'status' ? 'draft' : key
-    let value = key === 'status' ? next.status === 'draft' : next[key].trim()
-    if (['tags', 'authors'].includes(key)) value = asList(value)
+  const values = {}
+  for (const [key, value] of Object.entries(next)) {
+    if (before[key] === value) continue
+    if (key === 'status') {
+      values.draft = value === 'draft'
+      // Older posts can also have an explicit hidden flag.
+      if (!values.draft && parsed.fields.hidden) values.hidden = false
+    } else if (key === 'featured') values.featured = value
+    else if (['tags', 'authors'].includes(key)) values[key] = asList(value)
+    else values[key] = value.trim()
+  }
+  for (const [name, value] of Object.entries(values)) {
     const yaml = stringify(value, { collectionStyle: 'flow', lineWidth: 0 }).trimEnd()
     const node = doc.get(name, true)
     if (node?.range) {

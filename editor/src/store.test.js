@@ -87,7 +87,7 @@ test('invalid metadata, failed validation and concurrent changes never overwrite
   const { store, root } = fixture(t)
   const post = store.create(draft)
   const { id, version } = post
-  for (const extra of ['tags: test', 'authors: [{}]', 'draft: "no"', 'date: 2023-02-29', 'invalid: [']) {
+  for (const extra of ['tags: test', 'authors: [{}]', 'draft: "no"', 'featured: "false"', 'date: 2023-02-29', 'invalid: [']) {
     const source = `---\ntitle: Test\n${extra}\n---\n`
     assert.throws(() => store.save(id, { source, version }), { status: 400 })
   }
@@ -103,4 +103,19 @@ test('invalid metadata, failed validation and concurrent changes never overwrite
   }), { status: 409 })
   assert.throws(() => store.save(id, { source: post.source, version }), { status: 409 })
   assert.equal(store.get(id).source, post.source + 'external')
+})
+
+test('saved featured choices override defaults and persist while a post is a draft', t => {
+  const { store, add } = fixture(t)
+  const id = '2026-01-01-cron-tutorial'
+  add(id, '---\ntitle: Example\n---\n\nPost')
+  const post = store.get(id)
+  assert.equal(post.featured, true)
+  const source = post.source.replace('\n---\n', '\nfeatured: false\n---\n')
+  const unfeatured = store.save(id, { source, version: post.version })
+  assert.equal(unfeatured.featured, false)
+  store.save(id, { source: source.replace('false', 'true\ndraft: true'), version: unfeatured.version })
+  const [draft] = store.list()
+  assert.equal(draft.featured, true)
+  assert.equal(draft.draft, true)
 })

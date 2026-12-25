@@ -1,6 +1,6 @@
 import { EditorState } from '@codemirror/state'
 import { EditorView, keymap, lineNumbers, highlightActiveLineGutter, highlightActiveLine } from '@codemirror/view'
-import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from '@codemirror/commands'
+import { defaultKeymap, history, historyKeymap, isolateHistory, indentWithTab, undo, redo } from '@codemirror/commands'
 import { searchKeymap, openSearchPanel, highlightSelectionMatches } from '@codemirror/search'
 import { syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror/language'
 import { tags as t } from '@lezer/highlight'
@@ -100,7 +100,13 @@ export function createSource(parent, { onChange, onPosition, onImage, onSave }) 
       onPosition(doc.lineAt(selection.main.head).number, 1)
     },
     text: () => view.state.doc.toString(),
-    replaceHeader(length, header) { replace(0, length, header) },
+    replaceHeader(length, header) {
+      // Keep the writer's place in the body and let one undo restore the metadata.
+      view.dispatch({
+        changes: { from: 0, to: length, insert: header },
+        annotations: isolateHistory.of('full'),
+      })
+    },
     insert(text) {
       const { from, to } = view.state.selection.main
       replace(from, to, text)

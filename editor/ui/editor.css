@@ -72,7 +72,7 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .search { margin-top: 14px; gap: 8px; padding: 7px 10px; border-radius: var(--radius-md); border: 1px solid var(--input); background: var(--canvas); color: var(--muted-foreground); }
 .search input { width: 100%; outline: none; min-width: 0; color: var(--foreground); font-size: 13px; }
 .search:focus-within, dialog :is(input,select):focus { outline: 2px solid color-mix(in srgb, var(--brand) 20%, transparent); border-color: var(--brand); }
-#filters { display: flex; gap: 18px; border-bottom: 1px solid var(--border); margin-top: 8px; }
+#filters { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); margin-top: 8px; }
 #filters button { height: 38px; font-size: 12.5px; font-weight: 500; color: var(--muted-foreground); padding-inline: 2px; }
 #filters button:hover { color: var(--foreground); }
 #filters [aria-pressed=true] { color: var(--foreground); box-shadow: inset 0 -2px var(--brand); }
@@ -115,6 +115,8 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 }
 .entry small { font-size: 11.5px; color: var(--muted-foreground); display: flex; gap: 8px; margin-top: 4px; line-height: 1.4; }
 .entry b { color: var(--code-purple); font-weight: 500; }
+.entry b.featured { display: inline-flex; gap: 3px; align-items: center; color: var(--code-green); }
+.entry b.featured svg { width: 12px; height: 12px; fill: currentColor; }
 .profile-link { padding: 12px 18px; border-top: 1px solid var(--border); gap: 10px; line-height: 1.35; font-size: 13px; font-weight: 500; }
 .profile-link small { display: block; font-weight: 400; color: var(--muted-foreground); font-size: 11.5px; margin-top: 1px; }
 .profile-link svg { margin-left: auto; }
@@ -126,7 +128,17 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .path { min-width: 0; color: var(--muted-foreground); font-size: 13px; gap: 7px; }
 .path strong { font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground); }
 .path .lucide-chevron-right { width: 13px; }
-#status { display: flex; gap: 6px; align-items: center; border-radius: 6px; padding: 3px 8px; background: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.publication { display: flex; gap: 4px; align-items: center; }
+#status, #feature { display: flex; gap: 6px; align-items: center; border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+#status { position: relative; background: var(--muted); }
+#status svg, #feature svg { width: 14px; height: 14px; }
+#visibility { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#visibility:disabled { cursor: default; }
+#status:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+#feature { color: var(--muted-foreground); }
+#feature:hover { background: var(--accent); }
+#feature[aria-pressed=true] { background: var(--selected); color: var(--code-green); }
+#feature[aria-pressed=true] svg { fill: currentColor; }
 #status::before, #state::before { content: ''; border-radius: 50%; background: var(--muted-foreground); width: 6px; height: 6px; flex: none; }
 #status.live { color: var(--code-green); background: var(--selected); }
 #status.live::before { background: var(--brand); }
@@ -180,6 +192,8 @@ dialog { max-height: 91dvh; width: min(448px, 93vw); padding: 22px; border: 1px 
 dialog h2 { font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
 dialog label { display: block; font-size: 13px; font-weight: 500; margin-top: 15px; }
 dialog :is(input,select) { font: inherit; font-weight: 400; color: inherit; padding: 9px 11px; display: block; width: 100%; background: var(--canvas); border: 1px solid var(--input); border-radius: 7px; margin-top: 5px; }
+.featured-field { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.featured-field input { width: 16px; height: 16px; padding: 0; margin: 0; accent-color: var(--brand); }
 dialog p { margin-top: 14px; font-size: 13px; color: var(--muted-foreground); }
 dialog [role=alert] { color: var(--destructive); overflow-wrap: anywhere; }
 dialog [role=alert]:empty { display: none; }
@@ -222,7 +236,7 @@ dialog [role=alert]:empty { display: none; }
   .actions #details { padding: 0 9px; }
 }
 @media (max-width: 800px) {
-  #modes [data-mode=split], #status, #filename, .path svg { display: none; }
+  #modes [data-mode=split], #filename, .path svg, #feature span { display: none; }
   #modes span { display: inline; }
   #modes button { padding: 0 8px; }
   body { --top: 52px; }
@@ -232,6 +246,11 @@ dialog [role=alert]:empty { display: none; }
   dialog :is(input,select), .search input { font-size: 16px; }
 }
 @media (max-width: 575px) {
+  .top { flex-wrap: wrap; height: auto; padding-block: 7px; }
+  .publication { order: 3; width: 100%; }
+  #feature span { display: inline; }
+  .path { flex: 1; }
+  #minutes { display: none; }
   .tools-row { flex-wrap: wrap; gap: 4px; }
   #format { order: 2; width: 100%; }
   #modes { width: 100%; }
