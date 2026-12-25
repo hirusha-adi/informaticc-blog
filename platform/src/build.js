@@ -19,7 +19,7 @@ const allTags = Array.from(tagged, ([name, group]) => [name, group.length])
   .sort(([a, n], [b, m]) => m - n || a.localeCompare(b))
 
 const featured = selectFeatured(posts)
-const site = { posts, allTags, featured }
+const site = { posts, featured }
 
 function write(file, content) {
   const path = join(output, file)

@@ -58,7 +58,7 @@ export function layout({ title, url, active, description, body, site }) {
   <a class="skip-link btn primary" href="#main">Skip to content</a>
   ${header()}
   <div class="wrap shell">
-    ${sidebar(site, url, active)}
+    ${sidebar(site.posts, active)}
     <main id="main"${body.content ? ` class="reader${body.toc ? ' with-toc' : ''}"` : ''}>
       ${body.toc || ''}${body.content ?? body}
     </main>

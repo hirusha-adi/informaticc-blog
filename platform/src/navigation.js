@@ -1,4 +1,4 @@
-import { authors, tagUrl } from './content.js'
+import { authors } from './content.js'
 import { brand, cover, escape, icon } from './icons.js'
 
 const authorUrl = '/blog/authors/hirusha'
@@ -59,9 +59,8 @@ export function subscribeDialog() {
   </dialog>`
 }
 
-export function sidebar({ posts, allTags }, url, active) {
+export function sidebar(posts, active) {
   const years = Object.groupBy(posts, post => post.date.slice(0, 4))
-  const available = new Set(allTags.map(([tag]) => tag))
   const current = active === 'Blog' ? 'Home' : active
   return `<aside id="navigation" class="sidebar">
     <div class="drawer-head">Menu<button type="button" class="btn ghost icon-button" aria-label="Close menu">${icon('x')}</button></div>
@@ -69,13 +68,6 @@ export function sidebar({ posts, allTags }, url, active) {
       ${Object.entries(links).map(([label, href]) =>
         `<a href="${href}"${current === label ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <details class="side-section" open>
-      <summary>Topics ${icon('chevron-down')}</summary>
-      <nav class="topic-links" aria-label="Topics">
-        ${topics.filter(tag => available.has(tag)).map(tag =>
-          `<a href="${tagUrl(tag)}" ${topicColor(tag)}${url === tagUrl(tag) ? ' aria-current="page"' : ''}>${topicName(tag)}</a>`).join('')}
-      </nav>
-    </details>
     <details class="side-section" open>
       <summary>By year ${icon('chevron-down')}</summary>
       <nav class="years" aria-label="Archive by year">
@@ -109,8 +101,11 @@ function follow() {
     </div>`
 }
 
-export function context({ featured }, url) {
-  const recommended = featured.filter(post => post.url !== url).slice(0, 3)
+export function context({ featured, posts }, url) {
+  // Fill spare slots from the latest posts, respecting explicit opt-outs.
+  const recommended = [...new Set([...featured, ...posts])]
+    .filter(post => post.url !== url && post.featured !== false)
+    .slice(0, 5)
   return `<aside class="context" aria-label="More from informati.cc">
     ${url.startsWith(authorUrl) ? '' : authorLink() + follow()}
     ${recommended.length ? `<section class="picks">

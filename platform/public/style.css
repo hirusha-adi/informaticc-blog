@@ -147,7 +147,7 @@ main {
 }
 .bar { height: calc(var(--header-height) - 1px); align-items: center; }
 .brand, .tools, .wordmark, .foot-links, .mini-profile, .follow, .follow a, .context h2 a,
-.side-links a, .topic-links a, .years a, .side-section summary, .social, .byline, .controls, .pagination,
+.side-links a, .years a, .side-section summary, .social, .byline, .controls, .pagination,
 .listing-head, .listing-head > a, .feed-tabs, .tag-search, .tag-options a { display: flex; align-items: center; }
 .brand { gap: 8px; }
 .wordmark img { width: 134px; height: auto; }
@@ -187,13 +187,13 @@ main {
 .sidebar, .context { display: flex; flex-direction: column; }
 .sidebar { --inset: 0px; }
 .side-links, .side-section { padding: 12px 16px 12px var(--inset); border-bottom: 1px solid var(--border); }
-.side-links a, .topic-links a, .years a {
+.side-links a, .years a {
   height: 35px;
   font-size: .875rem;
   gap: 9px;
   border-radius: var(--radius-sm);
 }
-.side-links a::before, .topic-links a::before, .tag-head h1::before {
+.side-links a::before, .tag-head h1::before {
   content: '';
   flex: none;
   width: 4px;
@@ -214,9 +214,15 @@ main {
 .side-section summary { justify-content: space-between; height: 30px; padding-right: 4px; }
 .side-section summary svg { width: 15px; color: var(--foreground); }
 .side-section[open] summary svg { transform: rotate(180deg); }
-.topic-links { display: grid; grid-template-columns: 1.12fr 1fr; column-gap: 8px; margin-top: 4px; }
-.topic-links a, .years a { color: var(--muted-foreground); font-size: .8125rem; font-weight: 500; }
-.years a { justify-content: space-between; padding: 0 5px 0 0; height: 32px; font-variant-numeric: tabular-nums; }
+.years a {
+  color: var(--muted-foreground);
+  font-size: .8125rem;
+  font-weight: 500;
+  justify-content: space-between;
+  padding-right: 5px;
+  height: 32px;
+  font-variant-numeric: tabular-nums;
+}
 .years span { font-size: .75rem; font-weight: 400; }
 .foot-links, .copyright { margin-top: auto; font-size: .75rem; color: var(--muted-foreground); }
 .foot-links { gap: 16px; padding: 16px var(--inset); }

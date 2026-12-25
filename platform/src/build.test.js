@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { load } from 'cheerio/slim'
 import { parse } from 'yaml'
-import { postRedirects } from './content.js'
+import { postRedirects, readPosts } from './content.js'
 import { isFeatured } from './featured.js'
 
 const output = join(import.meta.dirname, '../build')
@@ -51,22 +51,23 @@ test('archive, feeds and search contain exactly the published posts', () => {
   }
 })
 
-test('home, recommendations, topics and year links lead into the published archive', () => {
+test('the sidebar keeps year links and recommends five eligible posts with featured picks first', () => {
   assert.equal(read('/index.html'), read('/blog/index.html'))
   const home = load(read('/index.html'))
   const archive = load(read('/blog/archive/index.html'))
   const featured = load(read('/blog/featured/index.html'))
   const published = new Set(archive('main a').toArray().map(a => a.attribs.href))
   const picks = featured('.post h2 a').toArray().map(a => a.attribs.href)
-  assert.deepEqual(home('.picks > a').toArray().map(a => a.attribs.href), picks.slice(0, 3))
+  const recent = readPosts().filter(post => post.featured !== false && !picks.includes(post.url))
+  const expected = [...picks, ...recent.map(post => post.url)].slice(0, 5)
+  assert.deepEqual(home('.picks > a').toArray().map(a => a.attribs.href), expected)
   for (const href of picks) assert.ok(published.has(href), href)
   for (const link of home('.years a')) {
     const id = link.attribs.href.split('#')[1]
     assert.equal(archive('#' + id + ' a').length, Number(home(link).find('span').text()))
   }
-  const topics = load(read('/blog/tags/index.html'))
-  const topicUrls = new Set(topics('.tag-index a').toArray().map(a => a.attribs.href))
-  for (const link of home('.topic-links a')) assert.ok(topicUrls.has(link.attribs.href))
+  assert.equal(home('#navigation [aria-label="Topics"], .topic-links').length, 0)
+  assert.equal(home('#navigation a[href="/blog/tags"]').length, 1)
   for (const entry of home('.post')) {
     const url = home(entry).find('h2 a').attr('href')
     assert.ok(published.has(url))
