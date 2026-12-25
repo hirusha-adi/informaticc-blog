@@ -170,7 +170,7 @@ function avatar(author, size) {
 }
 
 function profile(author) {
-  const { name, title, socials } = authors[author]
+  const { name, title, email, socials } = authors[author]
   return `<section class="profile">
     ${avatar(author, 100)}
     <div>
@@ -179,6 +179,7 @@ function profile(author) {
         <a class="btn outline" href="https://github.com/${socials.github}">${brand('github')} GitHub</a>
         <a class="btn outline" href="https://www.linkedin.com/in/${socials.linkedin}/">${brand('linkedin')} LinkedIn</a>
         <a class="btn outline" href="https://x.com/${socials.x}">${brand('x')} @${socials.x}</a>
+        ${email ? `<a class="btn outline" href="mailto:${escape(email)}">${icon('mail')} ${escape(email)}</a>` : ''}
       </div>
     </div>
   </section>`
