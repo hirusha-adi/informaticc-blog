@@ -8,6 +8,7 @@ import MarkdownIt from 'markdown-it'
 import anchor from 'markdown-it-anchor'
 import container from 'markdown-it-container'
 import { icon } from './icons.js'
+import { parseImageLabel } from './image-layout.js'
 
 const md = new MarkdownIt({
   html: true, // Posts are trusted, version-controlled content, including details and video embeds.
@@ -20,6 +21,17 @@ const md = new MarkdownIt({
 })
 
 const { escapeHtml } = md.utils
+
+md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+  const image = tokens[index]
+  // Parse the raw label first so escaped pipes stay part of the description.
+  const { alt, width, align } = parseImageLabel(image.content)
+  const description = md.parseInline(alt, env)[0].children
+  image.attrSet('alt', renderer.renderInlineAsText(description, options, env))
+  image.attrSet('data-align', align)
+  if (width) image.attrSet('style', 'width: ' + width)
+  return renderer.renderToken(tokens, index, options)
+}
 
 const admonitions = {
   note: 'notebook-pen', info: 'info', tip: 'lightbulb', warning: 'triangle-alert',

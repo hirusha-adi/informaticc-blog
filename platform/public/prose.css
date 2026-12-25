@@ -33,9 +33,12 @@
 .prose li::marker { color: var(--muted-foreground); }
 
 /* Screenshots and embeds */
-.prose .full-size { display: block; cursor: zoom-in; width: fit-content; margin-inline: auto; max-width: 100%; }
-/* Keep intrinsic width and aspect ratio while lazy images are still loading. */
-.prose img { display: block; height: auto; max-width: 100%; max-height: 82svh; object-fit: contain; margin: 1.6rem auto; border-radius: var(--radius); }
+/* Percentage widths refer to the article column. Only the picture opens the viewer. */
+.prose .full-size { display: block; cursor: zoom-in; pointer-events: none; }
+.prose .full-size > img { pointer-events: auto; }
+.prose img { display: block; height: auto; max-width: 100%; margin: 1.6rem auto; border-radius: var(--radius); }
+.prose img[data-align=left] { margin-left: 0; }
+.prose img[data-align=right] { margin-right: 0; }
 .prose iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
 
 .prose :is(.table-scroll,details,.admonition,.package-picker,.code-block,pre) {
