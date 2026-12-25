@@ -39,12 +39,13 @@ for (const [kind, symbol] of Object.entries(admonitions)) {
 
 // The two package guides import JSX components. Read only their data literals,
 // so rendering a post never imports or executes the JavaScript beside it.
-function renderPackagePickers($, directory) {
+function renderPackagePickers($, readAsset) {
   $.root().children('p').each((_, paragraph) => {
     const statement = $(paragraph).text().match(/^import (\w+ManualSetup) from ['"]\.\/(\w+_manual)['"];?$/)
     if (!statement) return
     const [, component, filename] = statement
-    const source = readFileSync(join(directory, filename + '.js'), 'utf8')
+    const source = readAsset(filename + '.js', 'manual')?.toString('utf8')
+    if (source == null) return
     const baseCommand = source.match(/const baseCommand\s*=\s*(.+?);/)?.[1]
     const softwareData = source.match(/const softwareData\s*=\s*(\[.*?\]);/s)?.[1]
     if (!baseCommand || !softwareData) throw new Error(`Missing package data in ${filename}.js`)
@@ -66,7 +67,7 @@ function renderPackagePickers($, directory) {
   })
 }
 
-function resolveLinks($, assetBase, directory, images) {
+function resolveLinks($, assetBase, directory, images, readAsset) {
   $('img, iframe').attr('loading', 'lazy')
   $('img[src], a[href]').each((_, element) => {
     const attr = element.name === 'img' ? 'src' : 'href'
@@ -84,7 +85,12 @@ function resolveLinks($, assetBase, directory, images) {
       images.add(file)
     }
     if (directory && element.name === 'img') {
-      const { width, height } = imageSize(readFileSync(join(directory, file)))
+      const image = readAsset(file, 'image')
+      if (!image) {
+        $(element).removeAttr('src')
+        return
+      }
+      const { width, height } = imageSize(image)
       $(element).attr({ width, height })
     }
   })
@@ -92,13 +98,14 @@ function resolveLinks($, assetBase, directory, images) {
 
 const plain = text => text.replace(/\s+/g, ' ').trim()
 
-export function renderMarkdown(source, { directory, assetBase } = {}) {
+export function renderMarkdown(source, { directory, assetBase,
+  readAsset = file => readFileSync(join(directory, file)) } = {}) {
   const $ = load(md.render(source), { recognizeSelfClosing: true, encodeEntities: 'utf8' })
   const images = new Set()
   $('table').wrap('<div class="table-scroll"></div>')
   $('details > summary').append(icon('chevron-down'))
-  if (source.includes('ManualSetup')) renderPackagePickers($, directory)
-  if (assetBase) resolveLinks($, assetBase, directory, images)
+  if (source.includes('ManualSetup')) renderPackagePickers($, readAsset)
+  if (assetBase) resolveLinks($, assetBase, directory, images, readAsset)
   // Keep full-size links usable without the viewer, including for remote images.
   const pictures = $('img[src]')
   if (directory) pictures.each((_, element) => {
