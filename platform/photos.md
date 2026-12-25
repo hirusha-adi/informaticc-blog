@@ -1,13 +1,12 @@
-# Cover photo credits
+# Cover credits
 
-These photographs are used under the [Unsplash License](https://unsplash.com/license).
-Each photographer’s name links to the original photo. The blog serves local
-720 × 405 JPEG crops for post previews.
+The blog serves local 720 × 405 JPEG photographs under the [Unsplash License](https://unsplash.com/license).
+The VMware Workstation cover uses the original 256 × 256 PNG application icon from Wikimedia Commons.
 
-| Preview | Photographer and source | Published |
+| Preview | Creator and source | Published |
 | --- | --- | --- |
-| [`telediltonics-vibrator-exploration.jpg`](public/img/covers/telediltonics-vibrator-exploration.jpg) | [Behnam Norouzi](https://unsplash.com/photos/a-cell-phone-on-a-bed-X3P5wyq8nKo) | 2022 |
-| [`vmware-on-arch.jpg`](public/img/covers/vmware-on-arch.jpg) | [Jack B](https://unsplash.com/photos/black-flat-screen-computer-monitor-on-black-wooden-desk-AJa-kLSN5Uc) | 2020 |
+| [`telediltonics-vibrator-exploration.jpg`](public/img/covers/telediltonics-vibrator-exploration.jpg) | [We-Vibe Toys](https://unsplash.com/photos/persons-hand-on-white-textile-J39qG9mXcZ0) | 2020 |
+| [`vmware-on-arch.png`](public/img/covers/vmware-on-arch.png) | [VMware, Inc. via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:VMware_Workstation_Icon.png) | 2020 |
 | [`cheap-image-hosting.jpg`](public/img/covers/cheap-image-hosting.jpg) | [Luke Witter](https://unsplash.com/photos/a-polaroid-camera-sitting-on-top-of-a-pile-of-polaroid-pictures-a6xtGaKvMQE) | 2021 |
 | [`arch-nvidia-support-lost.jpg`](public/img/covers/arch-nvidia-support-lost.jpg) | [Christian Wiediger](https://unsplash.com/photos/a-close-up-of-a-graphics-card-on-a-table-TErYPw4o1KM) | 2019 |
 | [`sweetners.jpg`](public/img/covers/sweetners.jpg) | [Jason Leung](https://unsplash.com/photos/white-sugar-cubes-in-black-bowl-iEqSPa-hNfk) | 2020 |

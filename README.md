@@ -73,7 +73,7 @@ Write the opening paragraph here. The post list uses it as the preview.
 
 The homepage and `/blog` share a chronological feed. Readers can switch between list, compact and card layouts. The site remembers their choice and color theme in the browser.
 
-- To give a post a preview photo, put a landscape JPEG, PNG or WebP in [covers/](platform/public/img/covers/) named after the post slug, such as `vmware-on-arch.jpg`. The current photos are 720 × 405. Record photo credits in [photos.md](platform/photos.md). Without a cover, the preview uses the first local image in the post if available. Cover photos stay outside the article gallery.
+- To give a post a preview photo, put a landscape JPEG, PNG or WebP in [covers/](platform/public/img/covers/) named after the post slug, such as `vmware-on-arch.jpg`. Use 720 × 405 for photos. Record cover credits in [photos.md](platform/photos.md). Without a cover, the preview uses the first local image in the post if available. Cover photos stay outside the article gallery.
 - Set `featured: true` or `featured: false` in a post's YAML, or use the editor. Explicit picks appear newest first, followed by the original picks in [featured.js](platform/src/featured.js) that have no override. The sidebar recommends five posts. It starts with featured picks and fills remaining spots with recent posts, skipping the current article and any marked `featured: false`.
 - To change the introduction, edit `intro()` in [views.js](platform/src/views.js). Tag names and colors live in [navigation.js](platform/src/navigation.js).
 - Subscribe opens the RSS and Atom feeds. The blog does not collect email addresses.

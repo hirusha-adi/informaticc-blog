@@ -285,6 +285,14 @@ main {
 .post { position: relative; display: flex; gap: 13px; min-width: 0; padding-block: 16px; border-bottom: 1px solid var(--border); }
 .cover { flex: none; display: block; object-fit: cover; border-radius: var(--radius-md); background: var(--muted); }
 .post .cover { width: 20%; aspect-ratio: 16/9; height: auto; align-self: flex-start; }
+/* Keep the complete square Workstation mark visible in every thumbnail shape. */
+:is(.cover, .thumb img)[src$="/vmware-on-arch.png"] {
+  object-fit: contain;
+  padding: 7px;
+  background: #142337;
+}
+.post .cover[src$="/vmware-on-arch.png"] { padding: 2%; }
+[data-view=grid] .post .cover[src$="/vmware-on-arch.png"] { padding: 10%; }
 .post-copy { min-width: 0; flex: 1; }
 .post h2 { font-size: .9375rem; line-height: 1.29; font-weight: 550; letter-spacing: -.009em; padding-right: 28px; text-wrap: pretty; }
 .post h2 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
