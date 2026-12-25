@@ -17,6 +17,13 @@ for (const post of posts) {
 const allTags = Array.from(tagged, ([name, group]) => [name, group.length])
   .sort(([a, n], [b, m]) => m - n || a.localeCompare(b))
 
+// Hand-picked posts, in display order. Ignore drafts and unpublished entries.
+const featured = [
+  'ultimate-i3wm-guide', 'cheap-image-hosting', 'basic-server-hardening',
+  'windows-aero-shake', 'cron-tutorial', 'wacom-tablet-guide-for-linux',
+].map(slug => posts.find(post => post.slug === slug)).filter(Boolean)
+const site = { posts, allTags, featured }
+
 function write(file, content) {
   const path = join(output, file)
   mkdirSync(dirname(path), { recursive: true })
@@ -26,7 +33,7 @@ function write(file, content) {
 function page(url, title, active, body, description) {
   if (urls.has(url)) throw new Error(`Duplicate page: ${url}`)
   urls.add(url)
-  write(join(url, 'index.html'), layout({ url, title, active, body, description }))
+  write(join(url, 'index.html'), layout({ url, title, active, body, description, site }))
 }
 
 function redirect(from, to) {
@@ -42,8 +49,8 @@ function collection(path, items, { tag, author } = {}) {
     (_, i) => i === 0 ? path : `${path}/${part}/${i + 1}`)
   paths.forEach((url, index) => {
     const body = listing({ posts: items.slice(index * size, (index + 1) * size),
-      allTags, author, tag, urls: paths, page: index })
-    const heading = tag ? '#' + tag : author ? authors[author].name : 'Blog'
+      allTags, author, tag, urls: paths, page: index, count: items.length, featured })
+    const heading = tag ? '#' + tag : author ? authors[author].name : path === '/blog/featured' ? 'Featured' : 'Blog'
     const title = heading + (index ? ` · Page ${index + 1}` : '')
     page(url, title, tag ? 'Tags' : author ? 'About' : 'Blog', body)
     // Serve the same HTML at the root without requiring a client redirect.
@@ -96,6 +103,7 @@ posts.forEach((post, index) => {
   page(post.url, post.title, 'Blog', article(post, posts[index - 1], posts[index + 1]), post.excerpt)
 })
 collection('/blog', posts)
+collection('/blog/featured', featured)
 page('/blog/archive', 'Archive', 'Archive', archive(posts))
 page('/blog/tags', 'Tags', 'Tags', tagIndex(allTags))
 for (const [tag, items] of tagged) collection(tagUrl(tag), items, { tag })
@@ -111,6 +119,6 @@ redirect('/docs', '/docs/intro')
 page('/search', 'Search', '', searchPage())
 write('search.json', JSON.stringify([...posts, ...pages.filter(p => p.url.startsWith('/docs/'))]
   .map(({ url, title, date, tags, text }) => ({ url, title, date, tags, text }))))
-write('404.html', layout({ url: '/404', title: 'Page not found', body: notFound() }))
+write('404.html', layout({ site, url: '/404', title: 'Page not found', body: notFound() }))
 feeds()
 console.log(`Built ${posts.length} posts, ${allTags.length} tags and ${pages.length} pages.`)

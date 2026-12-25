@@ -2,6 +2,10 @@ const root = document.documentElement
 const select = selector => document.querySelector(selector)
 const menu = select('.menu')
 const filter = select('.tag-filter')
+const picker = select('.switch')
+const drawer = select('.drawer')
+const navigation = select('#navigation')
+const subscribe = select('.subscribe-dialog')
 
 function save(key, value) {
   root.dataset[key] = value
@@ -22,20 +26,80 @@ for (const button of buttons) {
   button.addEventListener('click', () => {
     save('view', button.dataset.view)
     syncView()
+    picker.open = false
+    picker.querySelector('summary').focus({ preventScroll: true })
   })
 }
 
 function closeMenus() {
   if (filter) filter.open = false
-  menu.setAttribute('aria-expanded', 'false')
+  if (picker) picker.open = false
 }
+
+// Move the same navigation into a native modal on narrower screens.
 menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true')
+  drawer.append(navigation)
+  drawer.showModal()
+  menu.setAttribute('aria-expanded', 'true')
 })
+drawer.addEventListener('close', () => {
+  drawer.before(navigation)
+  menu.setAttribute('aria-expanded', 'false')
+})
+drawer.addEventListener('click', event => {
+  if (event.target === drawer || event.target.closest('a, button')) drawer.close()
+})
+matchMedia('(max-width: 1140px)').addEventListener('change', () => drawer.close())
 document.addEventListener('click', event => {
-  if (filter && !filter.contains(event.target)) filter.open = false
-  if (!event.target.closest('.menu, #navigation')) menu.setAttribute('aria-expanded', 'false')
+  for (const panel of [filter, picker]) {
+    if (panel && !panel.contains(event.target)) panel.open = false
+  }
 })
+picker?.addEventListener('focusout', event => {
+  if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false
+})
+
+const feed = subscribe.querySelector('input')
+const feedback = subscribe.querySelector('[role=status]')
+select('[data-subscribe]').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  feed.value = event.currentTarget.href
+  feedback.textContent = ''
+  subscribe.showModal()
+})
+feed.addEventListener('click', () => feed.select())
+select('[data-copy-feed]').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(feed.value)
+    feedback.textContent = 'Feed URL copied'
+  } catch {
+    feed.select()
+    feedback.textContent = 'Copy the selected URL to your feed reader.'
+  }
+})
+
+const notice = select('.notice')
+let noticeTimer
+for (const button of document.querySelectorAll('.share')) {
+  button.addEventListener('click', async () => {
+    const url = new URL(button.dataset.url, location.origin).href
+    try {
+      await navigator.clipboard.writeText(url)
+      clearTimeout(noticeTimer)
+      select('.share.copied')?.classList.remove('copied')
+      button.classList.add('copied')
+      notice.textContent = 'Post link copied'
+      notice.hidden = false
+      noticeTimer = setTimeout(() => {
+        notice.hidden = true
+        button.classList.remove('copied')
+      }, 1800)
+    } catch {
+      window.prompt('Copy this post link', url)
+    }
+  })
+}
 
 if (filter) {
   const search = filter.querySelector('input')
@@ -132,7 +196,11 @@ if (dialog) {
 }
 input.addEventListener('input', updateSearch)
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeMenus()
+  if (drawer.open || subscribe.open) return
+  if (event.key === 'Escape') {
+    if (picker?.open) picker.querySelector('summary').focus()
+    closeMenus()
+  }
   if (((event.metaKey || event.ctrlKey) && event.key === 'k')
       || (event.key === '/' && !event.target.matches('input, textarea, [contenteditable]'))) {
     event.preventDefault()

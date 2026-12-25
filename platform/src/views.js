@@ -1,38 +1,10 @@
 import { authors, origin, tagUrl } from './content.js'
-import { brand, cover, icon } from './icons.js'
+import { brand, cover, escape, icon } from './icons.js'
+import { authorLink, avatar, context, footLinks, header, sidebar, subscribeDialog, topicColor, topicName } from './navigation.js'
+export { escape }
 
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-export const escape = value => String(value).replace(/[&<>"']/g, char => entities[char])
 const dateFormat = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const date = value => `<time datetime="${value}">${dateFormat.format(new Date(value))}</time>`
-const nav = { Blog: '/blog', Tags: '/blog/tags', Archive: '/blog/archive', About: '/blog/authors/hirusha' }
-const repository = 'https://github.com/hirusha-adi/informaticc-blog'
-
-function header(active) {
-  return `<header class="site-header">
-    <div class="wrap bar">
-      <a class="wordmark" href="/" aria-label="informati.cc home">
-        <img src="/img/logo.png" width="1170" height="145" alt="informati.cc">
-      </a>
-      <nav id="navigation" aria-label="Main">
-        ${Object.entries(nav).map(([name, href]) =>
-          `<a class="btn ghost" href="${href}"${active === name ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
-      </nav>
-      <div class="tools">
-        <a href="/search" class="btn outline search-trigger" aria-label="Search posts" aria-keyshortcuts="/ Meta+k Control+k">
-          ${icon('search')}<span>Search posts…</span><kbd>/</kbd>
-        </a>
-        <a href="/blog/rss.xml" aria-label="RSS feed" title="RSS feed" class="btn ghost icon-button rss">${icon('rss')}</a>
-        <button type="button" class="btn ghost icon-button theme" aria-label="Toggle color theme" title="Toggle color theme">
-          ${icon('sun')}${icon('moon')}
-        </button>
-        <button type="button" class="btn ghost icon-button menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
-          ${icon('menu')}${icon('x')}
-        </button>
-      </div>
-    </div>
-  </header>`
-}
 
 function searchBox(modal) {
   return `<div class="search-box">
@@ -51,11 +23,11 @@ function searchBox(modal) {
   </div>`
 }
 
-export function layout({ title, url, active, description, body }) {
+export function layout({ title, url, active, description, body, site }) {
   const siteTitle = escape(title ? title + ' · informati.cc' : 'informati.cc')
   const summary = escape(description?.slice(0, 180) || 'Technical notes and tutorials by Hirusha Adikari on Linux, self-hosting, security and more.')
   return `<!doctype html>
-<html lang="en" data-view="grid">
+<html lang="en" data-theme="light" data-view="list">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,8 +43,8 @@ export function layout({ title, url, active, description, body }) {
   <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
-      if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'
-      if (localStorage.view === 'list') document.documentElement.dataset.view = 'list'
+      if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'
+      if (['grid', 'compact'].includes(localStorage.view)) document.documentElement.dataset.view = localStorage.view
     } catch {}
   </script>
   <link rel="stylesheet" href="/style.css">
@@ -84,64 +56,20 @@ export function layout({ title, url, active, description, body }) {
 </head>
 <body>
   <a class="skip-link btn primary" href="#main">Skip to content</a>
-  ${header(active)}
-  <main id="main" class="wrap">${body}</main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© 2020–${new Date().getFullYear()} informati.cc</span>
-      <nav aria-label="Footer"><a href="/legal">Legal</a><a href="/blog/rss.xml">RSS</a>
-      <a href="${repository}">GitHub ${icon('arrow-up-right')}</a></nav>
-    </div>
-  </footer>
+  ${header()}
+  <div class="wrap shell">
+    ${sidebar(site, url, active)}
+    <main id="main"${body.content ? ` class="reader${body.toc ? ' with-toc' : ''}"` : ''}>
+      ${body.toc || ''}${body.content ?? body}
+    </main>
+    ${body.toc ? '' : context(site, url)}
+  </div>
+  <footer class="site-footer">${footLinks()} <small>© ${new Date().getFullYear()} informati.cc</small></footer>
+  ${subscribeDialog()}
+  <div class="notice" role="status" hidden></div>
   ${url !== '/search' ? `<dialog class="search-dialog" aria-label="Search posts">${searchBox(true)}</dialog>` : ''}
 </body>
 </html>`
-}
-
-function metadata(post) {
-  return `<div class="meta"><span>${icon('calendar-days')}${date(post.date)}</span>
-    <span>${icon('clock')}${post.minutes} min read</span></div>`
-}
-
-function tagLabel(tag) {
-  return icon('hash') + escape(tag)
-}
-
-function tags(post) {
-  return `<div class="tags">${post.tags.map(tag =>
-    `<a class="badge" href="${tagUrl(tag)}">${tagLabel(tag)}</a>`).join('')}</div>`
-}
-
-function preview(post) {
-  return `<article class="post card">
-    ${cover(post)}
-    <div class="post-copy">
-      ${metadata(post)}
-      <h2><a href="${post.url}">${escape(post.title)}</a></h2>
-      <p>${escape(post.excerpt)}</p>
-      ${tags(post)}
-    </div>
-  </article>`
-}
-
-function controls(allTags, selected) {
-  return `<div class="controls">
-    <details class="tag-filter">
-      <summary class="btn outline">${icon('list-filter')}<span>${escape(selected || 'All tags')}</span>${icon('chevron-down')}</summary>
-      <div class="popover">
-        <label class="tag-search">${icon('search')}<input type="search" placeholder="Find a tag…" aria-label="Find a tag"></label>
-        <div class="tag-options">
-          <a href="/blog"${selected ? '' : ' aria-current="page"'}>All tags${selected ? '' : icon('check')}</a>
-          ${allTags.map(([tag, count]) => `<a href="${tagUrl(tag)}" data-name="${escape(tag)}"${selected === tag ? ' aria-current="page"' : ''}>
-            ${escape(tag)}<span>${selected === tag ? icon('check') : count}</span></a>`).join('')}
-          <p hidden role="status">No tags found.</p>
-        </div>
-      </div>
-    </details>
-    <div class="switch" role="group" aria-label="Post layout">
-      ${['grid', 'list'].map(view => `<button class="btn ghost icon-button" type="button" title="${view === 'list' ? 'List' : 'Grid'} view" data-view="${view}" aria-label="${view} view">${icon(view === 'list' ? 'list' : 'layout-grid')}</button>`).join('')}
-    </div>
-  </div>`
 }
 
 function pagination(urls, page) {
@@ -153,26 +81,102 @@ function pagination(urls, page) {
   </nav>`
 }
 
-export function listing({ posts, tag, allTags, urls, page, author }) {
-  const heading = tag ? tagLabel(tag) : page ? 'All posts' : 'Latest posts'
-  return `${author ? profile(author) : ''}
-    <div class="listing-head">
-      ${author ? `<h2>${heading}</h2>` : `<h1>${heading}</h1>`}
-      ${controls(allTags, tag)}
-    </div>
-    <div class="posts">${posts.map(preview).join('')}</div>
-    ${pagination(urls, page)}`
+function tagLink(tag) {
+  return `<a class="topic" href="${tagUrl(tag)}" ${topicColor(tag)}>${topicName(tag)}</a>`
 }
 
-function avatar(author, size) {
-  const src = authors[author].image_url
-  return src ? `<img class="avatar" src="${escape(src)}" width="${size}" height="${size}" alt="">` : ''
+function byline(post, full = false) {
+  return `<div class="byline">
+    ${date(post.date)}
+    ${post.authors.map(key => `<a class="author" href="/blog/authors/${key}">${escape(authors[key].name)}</a>`).join('')}
+    <span class="duration">${post.minutes} min read</span>
+    ${post.tags.slice(0, full ? undefined : 1).map(tagLink).join('')}
+  </div>`
+}
+
+function copyLink(post) {
+  return `<button class="btn ghost icon-button share" data-url="${post.url}" type="button" aria-label="Copy post link" title="Copy post link">
+    ${icon('link-2')}${icon('check')}
+  </button>`
+}
+
+function preview(post, featured) {
+  return `<article class="post">
+    ${cover(post)}
+    <div class="post-copy">
+      <h2><a href="${post.url}">${featured ? `<span title="Featured">${icon('zap')}</span>` : ''}${escape(post.title)}</a></h2>
+      <p>${escape(post.excerpt)}</p>
+      ${byline(post)}
+    </div>
+    ${copyLink(post)}
+  </article>`
+}
+
+function tagFilter(allTags, selected) {
+  return `<details class="tag-filter">
+    <summary class="btn outline" aria-label="Filter by tag">${icon('list-filter')}</summary>
+    <div class="popover">
+      <label class="tag-search">${icon('search')}<input type="search" placeholder="Find a tag…" aria-label="Find a tag"></label>
+      <div class="tag-options">
+        <a href="/blog"${selected ? '' : ' aria-current="page"'}>All tags${selected ? '' : icon('check')}</a>
+        ${allTags.map(([tag, count]) => `<a href="${tagUrl(tag)}" data-name="${escape(tag)}"${selected === tag ? ' aria-current="page"' : ''}>
+          ${topicName(tag)}<span>${count}</span></a>`).join('')}
+        <p hidden role="status">No tags found.</p>
+      </div>
+    </div>
+  </details>`
+}
+
+const layouts = { list: ['list', 'List'], compact: ['rows-3', 'Compact'], grid: ['layout-grid', 'Cards'] }
+function layoutPicker() {
+  return `<details class="switch">
+    <summary class="btn outline" aria-label="Post layout" title="Post layout">
+      ${Object.values(layouts).map(([symbol]) => icon(symbol)).join('')}${icon('chevron-down')}
+    </summary>
+    <div class="popover">
+      ${Object.entries(layouts).map(([view, [symbol, label]]) =>
+        `<button class="btn ghost" type="button" data-view="${view}">${icon(symbol)}${label}${icon('check')}</button>`).join('')}
+    </div>
+  </details>`
+}
+
+function feedTabs(path) {
+  const tabs = { Latest: '/blog', Featured: '/blog/featured', Tutorials: tagUrl('tutorial'), Tags: '/blog/tags' }
+  return `<nav class="feed-tabs" aria-label="Browse posts">
+    ${Object.entries(tabs).map(([name, href]) =>
+      `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+  </nav>`
+}
+
+function intro() {
+  return `<section class="intro">
+    <h1>Hi, I’m <em>${escape(authors.hirusha.name)}</em>.</h1>
+    <p>I write about Linux, self-hosting, security and whatever else I’m tinkering with.</p>
+    <div>
+      <a class="btn primary" href="/blog/authors/hirusha">About me ${icon('arrow-up-right')}</a>
+      <a class="btn outline" href="/blog/archive">${icon('archive')} Browse archive</a>
+    </div>
+  </section>`
+}
+
+export function listing({ posts, tag, allTags, urls, page, author, count, featured }) {
+  const isHome = !tag && !author
+  const heading = author ? profile(author) : tag ? `<header class="tag-head">
+      <h1 ${topicColor(tag)}>${topicName(tag)}</h1>
+      <p>${count} ${count === 1 ? 'post' : 'posts'}</p>
+    </header>` : page === 0 ? intro() : `<h1 class="page-title">Posts · Page ${page + 1}</h1>`
+  return `${heading}
+    <div class="listing-head">
+      ${isHome || tag === 'tutorial' ? feedTabs(urls[0]) : `<a href="/blog">${icon('arrow-left')} All posts</a>`}
+      <div class="controls">${tagFilter(allTags, tag)}${layoutPicker()}</div>
+    </div>
+    <div class="posts">${posts.map(post => preview(post, featured.includes(post))).join('')}</div>
+    ${pagination(urls, page)}`
 }
 
 function profile(author) {
   const { name, title, email, socials } = authors[author]
   return `<section class="profile">
-    ${avatar(author, 100)}
     <div>
       <h1>${escape(name)}</h1><p>${escape(title)}</p>
       <div class="social">
@@ -181,19 +185,23 @@ function profile(author) {
         <a class="btn outline" href="https://github.com/${socials.github}">${brand('github')} GitHub</a>
       </div>
     </div>
+    ${avatar(author, 104)}
   </section>`
 }
 
 export function tagIndex(allTags) {
-  return `<h1>Tags</h1><div class="tag-index">${allTags.map(([tag, count]) =>
-    `<a class="card" href="${tagUrl(tag)}">${tagLabel(tag)} <span class="badge">${count}</span></a>`).join('')}</div>`
+  return `<header class="page-title"><h1>Tags</h1><p>Browse by topic</p></header>
+    <div class="tag-index">${allTags.map(([tag, count]) =>
+      `<a ${topicColor(tag)} href="${tagUrl(tag)}">${topicName(tag)} ${icon('arrow-up-right')}
+        <span>${count} ${count === 1 ? 'post' : 'posts'}</span></a>`).join('')}</div>`
 }
 
 export function archive(posts) {
-  return `<h1>Archive</h1>${Object.entries(Object.groupBy(posts, p => p.date.slice(0, 4))).reverse()
-    .map(([year, entries]) => `<section class="archive">
+  return `<header class="page-title"><h1>Archive</h1><p>${posts.length} posts</p></header>
+    ${Object.entries(Object.groupBy(posts, p => p.date.slice(0, 4))).reverse()
+    .map(([year, entries]) => `<section class="archive" id="year-${year}">
       <h2>${year} <span class="badge">${entries.length}</span></h2>
-      <div class="card">${entries.map(p => `<a href="${p.url}">${date(p.date)}<strong>${escape(p.title)}</strong>${icon('chevron-right')}</a>`).join('')}</div>
+      ${entries.map(p => `<a href="${p.url}">${date(p.date)}<strong>${escape(p.title)}</strong>${icon('arrow-up-right')}</a>`).join('')}
     </section>`).join('')}`
 }
 
@@ -205,10 +213,11 @@ function adjacent(post, direction) {
   return `<a class="card" href="${post.url}"><span>${label}</span>${escape(post.title)}</a>`
 }
 
-export function reader({ headings, html }, header = '', footer = '') {
+export function reader({ headings, html }, header = '', footer = '', viewer = '') {
   const items = headings.filter(h => h.level <= 3 && h.id && h.text)
   const level = Math.min(...items.map(h => h.level))
   const toc = items.length >= 2 ? `<aside class="toc">
+    ${authorLink()}
     <details open>
       <summary>${icon('list-tree')}<span>On this page</span><span class="current-section"></span>${icon('chevron-down')}</summary>
       <nav aria-label="On this page">
@@ -217,11 +226,10 @@ export function reader({ headings, html }, header = '', footer = '') {
     </details>
     <script defer src="/js/toc.js"></script>
   </aside>` : ''
-  return `<div class="reader${toc ? ' with-toc' : ''}">
-    ${toc}
-    <article>${header}<div class="prose">${html}</div>${footer}</article>
+  const content = `<article>${header}<div class="prose">${html}</div>${footer}</article>
     <template id="copy-icons">${icon('copy')}${icon('check')}${icon('circle-alert')}</template>
-  </div>`
+    ${viewer}`
+  return { toc, content }
 }
 
 function imageViewer({ title, imageCount }) {
@@ -251,20 +259,16 @@ function imageViewer({ title, imageCount }) {
 
 export function article(post, newer, older) {
   const header = `<header class="article-head">
-    <a class="back btn ghost" href="/blog">${icon('arrow-left')} All posts</a>
     <h1>${escape(post.title)}</h1>
-    <div class="byline">
-      ${post.authors.map(key => `<a href="/blog/authors/${key}">${avatar(key, 30)}${escape(authors[key].name)}</a>`).join('')}
-      ${metadata(post)}
-    </div>
-    ${tags(post)}
+    ${byline(post, true)}
+    ${copyLink(post)}
   </header>`
   const footer = `<nav class="adjacent" aria-label="Other posts">${adjacent(newer, 'newer')}${adjacent(older, 'older')}</nav>`
-  return reader(post, header, footer) + imageViewer(post)
+  return reader(post, header, footer, imageViewer(post))
 }
 
 export function searchPage() {
-  return `<section class="reader"><h1>Search</h1>${searchBox(false)}</section>`
+  return `<section class="search-page"><h1>Search</h1>${searchBox(false)}</section>`
 }
 
 export function notFound() {

@@ -113,5 +113,6 @@ export function renderMarkdown(source, { directory, assetBase } = {}) {
     text: plain($(element).text()),
   }))
   const excerpt = $.root().children('p').toArray().map(p => plain($(p).text())).find(Boolean) || ''
-  return { html: $.html(), headings, text: plain($.root().text()), excerpt, images, imageCount: pictures.length }
+  const previewImage = pictures.filter('[src^="/media/"]').first().attr('src')
+  return { html: $.html(), headings, text: plain($.root().text()), excerpt, images, imageCount: pictures.length, previewImage }
 }

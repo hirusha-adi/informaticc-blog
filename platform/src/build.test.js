@@ -36,6 +36,29 @@ test('archive, feeds and search contain exactly the published posts', () => {
   assert.deepEqual(new Set(search.filter(url => url.startsWith('/blog/'))), posts)
 })
 
+test('home, recommendations, topics and year links lead into the published archive', () => {
+  assert.equal(read('/index.html'), read('/blog/index.html'))
+  const home = load(read('/index.html'))
+  const archive = load(read('/blog/archive/index.html'))
+  const featured = load(read('/blog/featured/index.html'))
+  const published = new Set(archive('main a').toArray().map(a => a.attribs.href))
+  const picks = featured('.post h2 a').toArray().map(a => a.attribs.href)
+  assert.deepEqual(home('.picks > a').toArray().map(a => a.attribs.href), picks.slice(0, 3))
+  for (const href of picks) assert.ok(published.has(href), href)
+  for (const link of home('.years a')) {
+    const id = link.attribs.href.split('#')[1]
+    assert.equal(archive('#' + id + ' a').length, Number(home(link).find('span').text()))
+  }
+  const topics = load(read('/blog/tags/index.html'))
+  const topicUrls = new Set(topics('.tag-index a').toArray().map(a => a.attribs.href))
+  for (const link of home('.topic-links a')) assert.ok(topicUrls.has(link.attribs.href))
+  for (const entry of home('.post')) {
+    const url = home(entry).find('h2 a').attr('href')
+    assert.ok(published.has(url))
+    assert.equal(home(entry).find('.share').attr('data-url'), url)
+  }
+})
+
 test('only illustrated posts load the image viewer, with browsing controls for multiple images', () => {
   for (const file of files) {
     if (!file.endsWith('.html')) continue

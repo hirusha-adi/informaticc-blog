@@ -1,6 +1,6 @@
 .prose {
-  color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
-  line-height: 1.8;
+  color: color-mix(in oklab, var(--foreground) 62%, var(--muted-foreground));
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .prose :is(h1,h2,h3,h4,h5,h6) {
@@ -12,15 +12,15 @@
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
-.prose h1 { font-size: clamp(1.875rem, 4vw, 2.25rem); letter-spacing: -.04em; font-weight: 700; }
-.prose h2 { margin-top: 3rem; font-size: clamp(1.45rem, 3vw, 1.75rem); letter-spacing: -.035em; }
-.prose h3 { font-size: 1.25rem; }
+.prose h1 { font-size: clamp(1.4rem, 3vw, 1.6rem); letter-spacing: -.02em; }
+.prose h2 { margin-top: 2.5rem; font-size: 1.35rem; }
+.prose h3 { font-size: 1.15rem; }
 .prose :is(h4,h5,h6) { font-size: 1.0625rem; }
 .prose :where(p,ul,ol,blockquote,pre,.code-block,details,.admonition,.package-picker,iframe,.table-scroll) { margin: 1.35rem 0; }
 .prose > :first-child { margin-top: 0; }
 .prose :is(h1,h2,h3,h4,h5,h6) + :where(p,ol,ul) { margin-top: 0; }
 .prose strong { color: var(--foreground); font-weight: 600; }
-.prose a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.prose a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 4px; }
 .prose a:hover { text-decoration-thickness: 2px; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 .prose blockquote { border-left: 3px solid var(--border); padding-left: 1.25rem; font-style: italic; }
@@ -53,7 +53,7 @@
 .prose details { padding-inline: 1rem; }
 .prose summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; color: var(--foreground); cursor: pointer; font-size: .9375rem; font-weight: 500; }
 .prose summary::-webkit-details-marker { display: none; }
-.prose summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.prose summary:hover { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 4px; }
 .prose summary svg { flex: none; width: 1rem; color: var(--muted-foreground); }
 .prose details[open] > summary { border-bottom: 1px solid var(--border); }
 .prose details[open] > summary svg { transform: rotate(180deg); }
