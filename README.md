@@ -42,7 +42,7 @@ The homepage and `/blog` share a chronological feed. Readers can switch between 
 
 - To give a post a preview photo, put a landscape JPEG, PNG or WebP in [covers/](platform/public/img/covers/) named after the post slug, such as `vmware-on-arch.jpg`. The current photos are 720 × 405. Record photo credits in [photos.md](platform/photos.md). Without a cover, the preview uses the first local image in the post if available. Cover photos stay outside the article gallery.
 - To change the Featured feed and sidebar recommendations, edit the ordered `featured` list in [build.js](platform/src/build.js). Only published posts appear.
-- To change the introduction, edit `intro()` in [views.js](platform/src/views.js). The name comes from the author profile. The topic shortcuts and their colors live in [navigation.js](platform/src/navigation.js).
+- To change the introduction, edit `intro()` in [views.js](platform/src/views.js). The topic shortcuts and their colors live in [navigation.js](platform/src/navigation.js).
 - Subscribe opens the RSS and Atom feeds. The blog does not collect email addresses.
 
 ## Customize the site

@@ -149,8 +149,8 @@ function feedTabs(path) {
 
 function intro() {
   return `<section class="intro">
-    <h1>Hi, I’m <em>${escape(authors.hirusha.name)}</em>.</h1>
-    <p>I write about Linux, self-hosting, security and whatever else I’m tinkering with.</p>
+    <h1>Hello <em>Stranger!</em></h1>
+    <p>Welcome to my blog! I write about IT stuff I work on, stumble across, or just think is cool.</p>
     <div>
       <a class="btn primary" href="/blog/authors/hirusha">About me ${icon('arrow-up-right')}</a>
       <a class="btn outline" href="/blog/archive">${icon('archive')} Browse archive</a>
