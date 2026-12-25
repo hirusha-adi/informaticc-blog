@@ -176,10 +176,9 @@ function profile(author) {
     <div>
       <h1>${escape(name)}</h1><p>${escape(title)}</p>
       <div class="social">
-        <a class="btn outline" href="https://github.com/${socials.github}">${brand('github')} GitHub</a>
         <a class="btn outline" href="https://www.linkedin.com/in/${socials.linkedin}/">${brand('linkedin')} LinkedIn</a>
-        <a class="btn outline" href="https://x.com/${socials.x}">${brand('x')} @${socials.x}</a>
-        ${email ? `<a class="btn outline" href="mailto:${escape(email)}">${icon('mail')} ${escape(email)}</a>` : ''}
+        <a class="btn outline" href="https://github.com/${socials.github}">${brand('github')} GitHub</a>
+        ${email ? `<a class="btn primary" href="mailto:${escape(email)}">${icon('mail')} ${escape(email)}</a>` : ''}
       </div>
     </div>
   </section>`

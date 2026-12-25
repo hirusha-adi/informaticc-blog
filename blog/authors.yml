@@ -6,6 +6,5 @@ hirusha:
   image_url: /img/hirusha.jpg
   page: true # set to `true` if the site has multiple authors
   socials:
-    x: hirushaadi
-    github: hirusha-adi
     linkedin: hirusha-adi
+    github: hirusha-adi
